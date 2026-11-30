@@ -210,6 +210,13 @@
       closeWelcomePanel();
       showHomeToast(message.textContent);
 
+      // If checkout is already open, continue with the customer
+      // identified in the homepage popup. Do not ask for mobile again.
+      const cartPanel = document.getElementById("aq-cart-panel");
+      if (cartPanel && cartPanel.classList.contains("aq-open")) {
+        showCustomerForm();
+      }
+
     } catch (error) {
       message.textContent = error.message;
       message.className = "aq-home-message aq-error";
@@ -781,15 +788,19 @@
         const product = getProduct(item.id);
         const kitName =
           item.kit === "starter" ? "Starter Kit" : "Refill";
+        const kitDescription =
+          item.kit === "starter"
+            ? "Reusable bottle + matching tablet"
+            : "Matching refill tablet only";
 
         return `
           <div class="aq-cart-item">
             <div class="aq-cart-item-title">
-              ${escapeHtml(product.name)}
+              ${escapeHtml(product.name)} — ${kitName}
             </div>
 
             <div class="aq-cart-item-meta">
-              ${kitName} · ₹${product.price} each
+              ${kitDescription} · ₹${product.price} each
             </div>
 
             <div class="aq-cart-item-actions">
@@ -894,32 +905,47 @@
   function showCustomerForm() {
     const area = document.getElementById("aq-customer-area");
 
+    // The homepage customer popup is the single source of the mobile
+    // number and customer type. Reuse that result during checkout.
+    if (
+      customerMobile &&
+      /^[6-9][0-9]{9}$/.test(customerMobile) &&
+      (customerStatus === "existing" || customerStatus === "new")
+    ) {
+      area.innerHTML = `
+        <div class="aq-form">
+          <h3>Customer Details</h3>
+          <p class="aq-muted">
+            Identified mobile: <strong>${escapeHtml(customerMobile)}</strong>
+          </p>
+          <div id="aq-registration-area"></div>
+        </div>
+      `;
+
+      if (customerStatus === "existing") {
+        showExistingCustomerForm();
+      } else {
+        showNewCustomerForm();
+      }
+      return;
+    }
+
     area.innerHTML = `
       <div class="aq-form">
         <h3>Customer Details</h3>
-
         <p class="aq-muted">
-          Enter your mobile number to continue checkout.
+          First identify yourself using the New Customer / Existing Customer
+          window. Your mobile number will then be carried into checkout.
         </p>
-
-        <label for="aq-mobile">Mobile Number</label>
-        <input id="aq-mobile"
-          type="tel"
-          maxlength="10"
-          inputmode="numeric"
-          placeholder="10-digit mobile number">
-
-        <button type="button" id="aq-identify"
+        <button type="button" id="aq-open-identification"
           class="aq-primary">
-          Continue
+          Identify Customer
         </button>
-
-        <div id="aq-registration-area"></div>
       </div>
     `;
 
-    document.getElementById("aq-identify")
-      .addEventListener("click", identifyCustomer);
+    document.getElementById("aq-open-identification")
+      .addEventListener("click", openWelcomePanel);
   }
 
   async function identifyCustomer() {
