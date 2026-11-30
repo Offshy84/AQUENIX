@@ -41,7 +41,6 @@
   let customerType = "Household";
   let starterKitPurchases = {};
   let customerStatus = "";
-  let selectedCustomerType = "";
   let otpSent = false;
   let registrationDetails = null;
   let busy = false;
@@ -184,13 +183,6 @@
         mobile: mobile
       });
 
-      const actualType = response.existing ? "existing" : "new";
-      if (selectedCustomerType && selectedCustomerType !== actualType) {
-        throw new Error(actualType === "existing"
-          ? "Our records show this is an existing account. Please go back and choose Existing Customer."
-          : "We could not find an account for this number. Please go back and choose New Customer.");
-      }
-
       customerMobile = mobile;
       customerStatus = response.existing ? "existing" : "new";
 
@@ -202,13 +194,15 @@
       updateWelcomePanel();
       refreshRefillAccess();
 
-      message.textContent = response.existing
-        ? "Welcome back to AQUENIX!"
-        : "Welcome to AQUENIX! Please choose a Starter Kit first.";
+      // Do not reveal a saved customer name before checkout OTP verification.
+      const greeting = response.existing
+        ? "Namaste! 🙏 Welcome back to AQUENIX!"
+        : "Namaste! 🙏 Welcome to AQUENIX!";
 
+      message.textContent = greeting;
       message.className = "aq-home-message aq-success";
       closeWelcomePanel();
-      showHomeToast(message.textContent);
+      showHomeToast(greeting);
 
       // If checkout is already open, continue with the customer
       // identified in the homepage popup. Do not ask for mobile again.
@@ -263,20 +257,7 @@
     toast.classList.add("aq-home-toast-visible");
     window.setTimeout(function () {
       toast.classList.remove("aq-home-toast-visible");
-    }, 3500);
-  }
-
-  function selectCustomerType(type) {
-    const choices = document.getElementById("aq-customer-type-choices");
-    const form = document.getElementById("aq-mobile-check-form");
-    const label = document.getElementById("aq-selected-type");
-    if (!choices || !form || !label) return;
-    selectedCustomerType = type;
-    choices.hidden = true;
-    form.hidden = false;
-    label.textContent = type === "existing" ? "Existing customer" : "New customer";
-    const input = document.getElementById("aq-modal-mobile");
-    if (input) input.focus();
+    }, 3000);
   }
 
   // WELCOME PANEL ON HOMEPAGE
@@ -304,20 +285,14 @@
       <div class="aq-home-modal-backdrop"></div>
       <div class="aq-home-modal-card">
         <div class="aq-home-panel-heading">
-          <div><strong id="aq-home-title">Welcome to AQUENIX</strong><p id="aq-home-status">Check your Starter Kit and refill access.</p></div>
+          <div><strong id="aq-home-title">Namaste! 🙏 Welcome to AQUENIX</strong><p id="aq-home-status">Enter your mobile number to continue.</p></div>
           <button type="button" id="aq-home-dismiss" aria-label="Close">×</button>
         </div>
-        <div id="aq-customer-type-choices">
-          <p class="aq-home-question">Please select your customer type:</p>
-          <button type="button" class="aq-home-choice" id="aq-choice-existing">Existing Customer</button>
-          <button type="button" class="aq-home-choice" id="aq-choice-new">New Customer</button>
-        </div>
-        <div id="aq-mobile-check-form" hidden>
-          <p class="aq-home-selected" id="aq-selected-type"></p>
+        <div id="aq-mobile-check-form">
+          <p class="aq-home-question">Enter your mobile number to continue.</p>
           <label for="aq-modal-mobile">Mobile Number</label>
           <input id="aq-modal-mobile" type="tel" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="Enter 10-digit mobile number">
           <button type="button" id="aq-modal-identify">Continue</button>
-          <button type="button" id="aq-home-back">Back</button>
         </div>
         <p id="aq-modal-message" class="aq-home-message" role="status"></p>
         <button type="button" id="aq-home-later">Do this later</button>
@@ -327,12 +302,6 @@
     document.getElementById("aq-modal-identify").addEventListener("click", lookupHomepageCustomer);
     document.getElementById("aq-modal-mobile").addEventListener("keydown", function (event) {
       if (event.key === "Enter") lookupHomepageCustomer();
-    });
-    document.getElementById("aq-choice-existing").addEventListener("click", function () { selectCustomerType("existing"); });
-    document.getElementById("aq-choice-new").addEventListener("click", function () { selectCustomerType("new"); });
-    document.getElementById("aq-home-back").addEventListener("click", function () {
-      document.getElementById("aq-mobile-check-form").hidden = true;
-      document.getElementById("aq-customer-type-choices").hidden = false;
     });
     document.getElementById("aq-home-dismiss").addEventListener("click", closeWelcomePanel);
     document.getElementById("aq-home-later").addEventListener("click", closeWelcomePanel);
