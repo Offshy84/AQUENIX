@@ -343,7 +343,7 @@
       .aq-home-message:empty { display:none; }
       .aq-home-message.aq-success { color:#087443; }
       .aq-home-message.aq-error { color:#b42318; }
-    `;`;
+    `;
 
     document.head.appendChild(style);
   }
