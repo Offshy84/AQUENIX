@@ -159,9 +159,9 @@
   }
 
   async function lookupHomepageCustomer() {
-    const input = document.getElementById("aq-home-mobile");
-    const message = document.getElementById("aq-home-message");
-    const button = document.getElementById("aq-home-identify");
+    const input = document.getElementById("aq-modal-mobile");
+    const message = document.getElementById("aq-modal-message");
+    const button = document.getElementById("aq-modal-identify");
 
     if (!input || !message || busy) return;
 
@@ -211,44 +211,22 @@
 
   function updateWelcomePanel() {
     const status = document.getElementById("aq-home-status");
-    const input = document.getElementById("aq-home-mobile");
-    const message = document.getElementById("aq-home-message");
-
     if (!status) return;
-
     if (customerMobile && customerStatus === "existing") {
-      status.textContent =
-        "Welcome back! Your matching purchased Starter Kit refills are unlocked.";
-
-      if (input) input.value = customerMobile;
-
+      status.textContent = "Welcome back! Your matching purchased Starter Kit refills are unlocked.";
     } else if (customerMobile && customerStatus === "new") {
-      status.textContent =
-        "Welcome to AQUENIX! Starter Kits are available. Refills unlock after a matching Starter Kit purchase.";
-
-      if (input) input.value = customerMobile;
-
+      status.textContent = "Welcome to AQUENIX! Starter Kits are available. Refills unlock after a matching Starter Kit purchase.";
     } else {
-      status.textContent =
-        "Enter your mobile number to check your AQUENIX refill access.";
-    }
-
-    if (message && !message.textContent) {
-      message.textContent = "";
+      status.textContent = "Check your AQUENIX account to see Starter Kit and refill access.";
     }
   }
 
   function openWelcomePanel() {
     const panel = document.getElementById("aq-home-welcome");
     if (!panel) return;
-
     panel.hidden = false;
-
-    const input = document.getElementById("aq-home-mobile");
-    if (input) {
-      input.focus();
-      panel.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    const firstChoice = document.getElementById("aq-choice-existing");
+    if (firstChoice) firstChoice.focus();
   }
 
   function closeWelcomePanel() {
@@ -256,70 +234,76 @@
     if (panel) panel.hidden = true;
   }
 
-  // ---------------------------------------------------
+  function selectCustomerType(type) {
+    const choices = document.getElementById("aq-customer-type-choices");
+    const form = document.getElementById("aq-mobile-check-form");
+    const label = document.getElementById("aq-selected-type");
+    if (!choices || !form || !label) return;
+    choices.hidden = true;
+    form.hidden = false;
+    label.textContent = type === "existing" ? "Existing customer" : "New customer";
+    const input = document.getElementById("aq-modal-mobile");
+    if (input) input.focus();
+  }
+
   // WELCOME PANEL ON HOMEPAGE
   // ---------------------------------------------------
 
   function createWelcomePanel() {
     if (document.getElementById("aq-home-welcome")) return;
-
     const productsSection = document.querySelector("#products .wrap");
     if (!productsSection) return;
 
+    const launch = document.createElement("button");
+    launch.id = "aq-open-refill-check";
+    launch.type = "button";
+    launch.textContent = "Check My Refills";
+    launch.addEventListener("click", openWelcomePanel);
+    productsSection.insertBefore(launch, productsSection.firstChild);
+
     const panel = document.createElement("div");
     panel.id = "aq-home-welcome";
-
+    panel.hidden = true;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-labelledby", "aq-home-title");
     panel.innerHTML = `
-      <div class="aq-home-panel-heading">
-        <div>
-          <strong>Welcome to AQUENIX</strong>
-          <p id="aq-home-status">
-            Enter your mobile number to check your refill access.
-          </p>
+      <div class="aq-home-modal-backdrop"></div>
+      <div class="aq-home-modal-card">
+        <div class="aq-home-panel-heading">
+          <div><strong id="aq-home-title">Welcome to AQUENIX</strong><p id="aq-home-status">Check your Starter Kit and refill access.</p></div>
+          <button type="button" id="aq-home-dismiss" aria-label="Close">×</button>
         </div>
-        <button type="button" id="aq-home-dismiss"
-          aria-label="Close welcome panel">×</button>
-      </div>
+        <div id="aq-customer-type-choices">
+          <p class="aq-home-question">Please select your customer type:</p>
+          <button type="button" class="aq-home-choice" id="aq-choice-existing">Existing Customer</button>
+          <button type="button" class="aq-home-choice" id="aq-choice-new">New Customer</button>
+        </div>
+        <div id="aq-mobile-check-form" hidden>
+          <p class="aq-home-selected" id="aq-selected-type"></p>
+          <label for="aq-modal-mobile">Mobile Number</label>
+          <input id="aq-modal-mobile" type="tel" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="Enter 10-digit mobile number">
+          <button type="button" id="aq-modal-identify">Continue</button>
+          <button type="button" id="aq-home-back">Back</button>
+        </div>
+        <p id="aq-modal-message" class="aq-home-message" role="status"></p>
+        <button type="button" id="aq-home-later">Do this later</button>
+      </div>`;
+    document.body.appendChild(panel);
 
-      <div class="aq-home-panel-controls">
-        <label for="aq-home-mobile">Mobile Number</label>
-        <input id="aq-home-mobile"
-          type="tel"
-          maxlength="10"
-          inputmode="numeric"
-          placeholder="Enter 10-digit mobile number">
-
-        <button type="button" id="aq-home-identify">
-          Check My Refills
-        </button>
-      </div>
-
-      <p id="aq-home-message" class="aq-home-message" role="status"></p>
-
-      <button type="button" id="aq-home-later">
-        Do this later
-      </button>
-    `;
-
-    productsSection.insertBefore(
-      panel,
-      productsSection.firstChild
-    );
-
-    document.getElementById("aq-home-identify")
-      .addEventListener("click", lookupHomepageCustomer);
-
-    document.getElementById("aq-home-mobile")
-      .addEventListener("keydown", function (event) {
-        if (event.key === "Enter") lookupHomepageCustomer();
-      });
-
-    document.getElementById("aq-home-dismiss")
-      .addEventListener("click", closeWelcomePanel);
-
-    document.getElementById("aq-home-later")
-      .addEventListener("click", closeWelcomePanel);
-
+    document.getElementById("aq-modal-identify").addEventListener("click", lookupHomepageCustomer);
+    document.getElementById("aq-modal-mobile").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") lookupHomepageCustomer();
+    });
+    document.getElementById("aq-choice-existing").addEventListener("click", function () { selectCustomerType("existing"); });
+    document.getElementById("aq-choice-new").addEventListener("click", function () { selectCustomerType("new"); });
+    document.getElementById("aq-home-back").addEventListener("click", function () {
+      document.getElementById("aq-mobile-check-form").hidden = true;
+      document.getElementById("aq-customer-type-choices").hidden = false;
+    });
+    document.getElementById("aq-home-dismiss").addEventListener("click", closeWelcomePanel);
+    document.getElementById("aq-home-later").addEventListener("click", closeWelcomePanel);
+    panel.querySelector(".aq-home-modal-backdrop").addEventListener("click", closeWelcomePanel);
     updateWelcomePanel();
   }
 
@@ -330,147 +314,27 @@
     style.id = "aq-home-welcome-styles";
 
     style.textContent = `
-      #aq-home-welcome {
-        display:block;
-        background:#fff;
-        border:1px solid #dcebe7;
-        border-radius:14px;
-        padding:15px 18px;
-        margin:0 0 22px;
-        box-shadow:0 5px 18px rgba(10,50,42,.06);
-      }
-
-      #aq-home-welcome[hidden] {
-        display:none !important;
-      }
-
-      .aq-home-panel-heading {
-        display:flex;
-        justify-content:space-between;
-        align-items:flex-start;
-        gap:12px;
-      }
-
-      .aq-home-panel-heading strong {
-        color:#073f3b;
-        font-size:17px;
-      }
-
-      .aq-home-panel-heading p {
-        color:#647772;
-        font-size:13px;
-        margin:3px 0 10px;
-      }
-
-      #aq-home-dismiss {
-        border:0;
-        background:transparent;
-        color:#53645e;
-        font-size:25px;
-        cursor:pointer;
-      }
-
-      .aq-home-panel-controls {
-        display:flex;
-        align-items:center;
-        flex-wrap:wrap;
-        gap:9px;
-      }
-
-      .aq-home-panel-controls label {
-        width:100%;
-        font-size:12px;
-        font-weight:700;
-        color:#36564e;
-      }
-
-      #aq-home-mobile {
-        flex:1;
-        min-width:190px;
-        padding:11px 13px;
-        border:1px solid #cbd9d5;
-        border-radius:7px;
-        font-size:14px;
-      }
-
-      #aq-home-identify {
-        padding:11px 16px;
-        border:0;
-        border-radius:7px;
-        background:#087f75;
-        color:white;
-        font-weight:700;
-        cursor:pointer;
-      }
-
-      #aq-home-identify:disabled {
-        opacity:.6;
-        cursor:wait;
-      }
-
-      .aq-home-message {
-        min-height:0;
-        margin:7px 0 0;
-        font-size:13px;
-      }
-
-      .aq-home-message:empty {
-        display:none;
-      }
-
-      .aq-home-message.aq-success {
-        color:#087443;
-      }
-
-      .aq-home-message.aq-error {
-        color:#b42318;
-      }
-
-      #aq-home-later {
-        margin-top:7px;
-        padding:3px 0;
-        border:0;
-        background:transparent;
-        color:#647772;
-        font-size:12px;
-        text-decoration:underline;
-        cursor:pointer;
-      }
-
-      #aq-locked-toast {
-        position:fixed;
-        left:50%;
-        bottom:25px;
-        transform:translateX(-50%);
-        z-index:1000002;
-        width:min(560px,calc(100% - 28px));
-        padding:15px 18px;
-        background:#073f3b;
-        color:#fff;
-        border-radius:10px;
-        box-shadow:0 8px 30px rgba(0,0,0,.25);
-        font-size:14px;
-        line-height:1.6;
-        text-align:center;
-        display:none;
-      }
-
-      #aq-locked-toast.aq-toast-visible {
-        display:block;
-      }
-
-      @media(max-width:520px) {
-        .aq-home-panel-controls {
-          align-items:stretch;
-          flex-direction:column;
-        }
-
-        #aq-home-mobile,
-        #aq-home-identify {
-          width:100%;
-        }
-      }
-    `;
+      #aq-open-refill-check { display:block; width:fit-content; margin:0 auto 22px; padding:12px 22px; border:0; border-radius:8px; background:#087AC0; color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
+      #aq-home-welcome[hidden] { display:none !important; }
+      #aq-home-welcome { position:fixed; inset:0; z-index:1000000; display:grid; place-items:center; padding:18px; }
+      .aq-home-modal-backdrop { position:absolute; inset:0; background:rgba(4,25,48,.62); }
+      .aq-home-modal-card { position:relative; width:min(440px,100%); max-height:90vh; overflow:auto; background:#fff; border:1px solid #dcebe7; border-radius:16px; padding:22px; box-shadow:0 18px 55px rgba(0,0,0,.22); }
+      .aq-home-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+      .aq-home-panel-heading strong { color:#073b78; font-size:19px; }
+      .aq-home-panel-heading p,.aq-home-selected { color:#647772; font-size:13px; margin:5px 0 14px; }
+      #aq-home-dismiss { border:0; background:transparent; color:#53645e; font-size:27px; cursor:pointer; }
+      .aq-home-question { color:#142b31; font-weight:700; margin:12px 0; }
+      .aq-home-choice { width:100%; margin:6px 0; padding:12px; border:1px solid #087AC0; border-radius:8px; background:#fff; color:#073b78; font-weight:700; cursor:pointer; }
+      #aq-mobile-check-form label { display:block; margin:12px 0 6px; color:#36564e; font-size:13px; font-weight:700; }
+      #aq-modal-mobile { width:100%; padding:12px; border:1px solid #cbd9d5; border-radius:7px; font-size:16px; }
+      #aq-modal-identify { width:100%; margin-top:10px; padding:12px; border:0; border-radius:8px; background:#087AC0; color:white; font-weight:700; cursor:pointer; }
+      #aq-modal-identify:disabled { opacity:.6; cursor:wait; }
+      #aq-home-back,#aq-home-later { margin-top:10px; padding:5px 0; border:0; background:transparent; color:#087AC0; text-decoration:underline; cursor:pointer; }
+      .aq-home-message { min-height:0; margin:10px 0 0; font-size:13px; }
+      .aq-home-message:empty { display:none; }
+      .aq-home-message.aq-success { color:#087443; }
+      .aq-home-message.aq-error { color:#b42318; }
+    `;`;
 
     document.head.appendChild(style);
   }
@@ -804,7 +668,7 @@
       }
 
       .aq-primary {
-        background:#087f8c;
+        background:#087AC0;
         color:#fff;
         border:0;
       }
@@ -1394,7 +1258,7 @@
     button.innerHTML = "Cart (<span id='aq-cart-count'>0</span>)";
 
     button.style.cssText =
-      "border:1px solid #087f8c;background:#087f8c;color:white;" +
+      "border:1px solid #087AC0;background:#087AC0;color:white;" +
       "padding:9px 14px;border-radius:6px;cursor:pointer;" +
       "font-size:14px;margin-left:10px;";
 
