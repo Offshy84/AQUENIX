@@ -41,6 +41,7 @@
   let customerType = "Household";
   let starterKitPurchases = {};
   let customerStatus = "";
+  let selectedCustomerType = "";
   let otpSent = false;
   let registrationDetails = null;
   let busy = false;
@@ -183,6 +184,13 @@
         mobile: mobile
       });
 
+      const actualType = response.existing ? "existing" : "new";
+      if (selectedCustomerType && selectedCustomerType !== actualType) {
+        throw new Error(actualType === "existing"
+          ? "Our records show this is an existing account. Please go back and choose Existing Customer."
+          : "We could not find an account for this number. Please go back and choose New Customer.");
+      }
+
       customerMobile = mobile;
       customerStatus = response.existing ? "existing" : "new";
 
@@ -239,6 +247,7 @@
     const form = document.getElementById("aq-mobile-check-form");
     const label = document.getElementById("aq-selected-type");
     if (!choices || !form || !label) return;
+    selectedCustomerType = type;
     choices.hidden = true;
     form.hidden = false;
     label.textContent = type === "existing" ? "Existing customer" : "New customer";
