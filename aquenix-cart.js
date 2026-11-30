@@ -161,7 +161,6 @@
   async function lookupHomepageCustomer() {
     const input = document.getElementById("aq-modal-mobile");
     const message = document.getElementById("aq-modal-message");
-    const button = document.getElementById("aq-modal-identify");
 
     if (!input || !message || busy) return;
 
@@ -174,7 +173,6 @@
     }
 
     busy = true;
-    button.disabled = true;
     message.textContent = "Checking your AQUENIX account...";
     message.className = "aq-home-message";
 
@@ -216,7 +214,6 @@
       message.className = "aq-home-message aq-error";
     } finally {
       busy = false;
-      button.disabled = false;
     }
   }
 
@@ -236,8 +233,8 @@
     const panel = document.getElementById("aq-home-welcome");
     if (!panel) return;
     panel.hidden = false;
-    const firstChoice = document.getElementById("aq-choice-existing");
-    if (firstChoice) firstChoice.focus();
+    const mobileInput = document.getElementById("aq-modal-mobile");
+    if (mobileInput) mobileInput.focus();
   }
 
   function closeWelcomePanel() {
@@ -268,13 +265,6 @@
     const productsSection = document.querySelector("#products .wrap");
     if (!productsSection) return;
 
-    const launch = document.createElement("button");
-    launch.id = "aq-open-refill-check";
-    launch.type = "button";
-    launch.textContent = "Check My Refills";
-    launch.addEventListener("click", openWelcomePanel);
-    productsSection.insertBefore(launch, productsSection.firstChild);
-
     const panel = document.createElement("div");
     panel.id = "aq-home-welcome";
     panel.hidden = true;
@@ -289,17 +279,22 @@
           <button type="button" id="aq-home-dismiss" aria-label="Close">×</button>
         </div>
         <div id="aq-mobile-check-form">
-          <p class="aq-home-question">Enter your mobile number to continue.</p>
+          <p class="aq-home-question">Enter your 10-digit mobile number. We'll welcome you in.</p>
           <label for="aq-modal-mobile">Mobile Number</label>
-          <input id="aq-modal-mobile" type="tel" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="Enter 10-digit mobile number">
-          <button type="button" id="aq-modal-identify">Continue</button>
+          <input id="aq-modal-mobile" type="tel" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
         </div>
         <p id="aq-modal-message" class="aq-home-message" role="status"></p>
         <button type="button" id="aq-home-later">Do this later</button>
       </div>`;
     document.body.appendChild(panel);
 
-    document.getElementById("aq-modal-identify").addEventListener("click", lookupHomepageCustomer);
+    document.getElementById("aq-modal-mobile").addEventListener("input", function (event) {
+      const field = event.target;
+      field.value = field.value.replace(/\\D/g, "").slice(0, 10);
+      if (/^[6-9][0-9]{9}$/.test(field.value) && !busy) {
+        lookupHomepageCustomer();
+      }
+    });
     document.getElementById("aq-modal-mobile").addEventListener("keydown", function (event) {
       if (event.key === "Enter") lookupHomepageCustomer();
     });
@@ -316,11 +311,10 @@
     style.id = "aq-home-welcome-styles";
 
     style.textContent = `
-      #aq-open-refill-check { display:block; width:fit-content; margin:0 auto 22px; padding:12px 22px; border:0; border-radius:8px; background:#087AC0; color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
       #aq-home-welcome[hidden] { display:none !important; }
-      #aq-home-welcome { position:fixed; inset:0; z-index:1000000; display:grid; place-items:center; padding:18px; }
-      .aq-home-modal-backdrop { position:absolute; inset:0; background:rgba(4,25,48,.62); }
-      .aq-home-modal-card { position:relative; width:min(440px,100%); max-height:90vh; overflow:auto; background:#fff; border:1px solid #dcebe7; border-radius:16px; padding:22px; box-shadow:0 18px 55px rgba(0,0,0,.22); }
+      #aq-home-welcome { position:fixed; inset:0; z-index:1000000; display:grid; place-items:center; padding:16px; }
+      .aq-home-modal-backdrop { position:absolute; inset:0; background:rgba(4,25,48,.42); }
+      .aq-home-modal-card { position:relative; width:min(360px,100%); max-height:88vh; overflow:auto; background:#fff; border:1px solid #dcebe7; border-radius:13px; padding:18px; box-shadow:0 12px 36px rgba(0,0,0,.16); }
       .aq-home-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
       .aq-home-panel-heading strong { color:#073b78; font-size:19px; }
       .aq-home-panel-heading p,.aq-home-selected { color:#647772; font-size:13px; margin:5px 0 14px; }
@@ -328,10 +322,8 @@
       .aq-home-question { color:#142b31; font-weight:700; margin:12px 0; }
       .aq-home-choice { width:100%; margin:6px 0; padding:12px; border:1px solid #087AC0; border-radius:8px; background:#fff; color:#073b78; font-weight:700; cursor:pointer; }
       #aq-mobile-check-form label { display:block; margin:12px 0 6px; color:#36564e; font-size:13px; font-weight:700; }
-      #aq-modal-mobile { width:100%; padding:12px; border:1px solid #cbd9d5; border-radius:7px; font-size:16px; }
-      #aq-modal-identify { width:100%; margin-top:10px; padding:12px; border:0; border-radius:8px; background:#087AC0; color:white; font-weight:700; cursor:pointer; }
-      #aq-modal-identify:disabled { opacity:.6; cursor:wait; }
-      #aq-home-back,#aq-home-later { margin-top:10px; padding:5px 0; border:0; background:transparent; color:#087AC0; text-decoration:underline; cursor:pointer; }
+      #aq-modal-mobile { width:100%; padding:13px; border:1px solid #cbd9d5; border-radius:8px; font-size:17px; letter-spacing:1px; }
+      #aq-home-later { margin-top:10px; padding:5px 0; border:0; background:transparent; color:#087AC0; text-decoration:underline; cursor:pointer; }
       .aq-home-message { min-height:0; margin:10px 0 0; font-size:13px; }
       .aq-home-message:empty { display:none; }
       .aq-home-message.aq-success { color:#087443; }
@@ -1350,6 +1342,9 @@
     restoreLookupSession();
     addCartButton();
     renderCart();
+    if (!customerMobile) {
+      window.setTimeout(openWelcomePanel, 500);
+    }
   }
 
   if (document.readyState === "loading") {
