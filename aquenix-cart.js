@@ -203,10 +203,12 @@
       refreshRefillAccess();
 
       message.textContent = response.existing
-        ? "Welcome back! Your eligible refills are now available."
+        ? "Welcome back to AQUENIX!"
         : "Welcome to AQUENIX! Please choose a Starter Kit first.";
 
       message.className = "aq-home-message aq-success";
+      closeWelcomePanel();
+      showHomeToast(message.textContent);
 
     } catch (error) {
       message.textContent = error.message;
@@ -240,6 +242,21 @@
   function closeWelcomePanel() {
     const panel = document.getElementById("aq-home-welcome");
     if (panel) panel.hidden = true;
+  }
+
+  function showHomeToast(message) {
+    let toast = document.getElementById("aq-home-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "aq-home-toast";
+      toast.setAttribute("role", "status");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("aq-home-toast-visible");
+    window.setTimeout(function () {
+      toast.classList.remove("aq-home-toast-visible");
+    }, 3500);
   }
 
   function selectCustomerType(type) {
@@ -343,6 +360,8 @@
       .aq-home-message:empty { display:none; }
       .aq-home-message.aq-success { color:#087443; }
       .aq-home-message.aq-error { color:#b42318; }
+      #aq-home-toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:1000001; max-width:calc(100% - 32px); padding:12px 18px; border-radius:9px; background:#073b78; color:#fff; box-shadow:0 8px 24px rgba(0,0,0,.2); font-size:14px; text-align:center; transition:opacity .2s,transform .2s; }
+      #aq-home-toast.aq-home-toast-visible { opacity:1; transform:translate(-50%,0); }
     `;
 
     document.head.appendChild(style);
@@ -985,6 +1004,9 @@
       <div class="aq-form">
         <h3>New Customer Registration</h3>
 
+        <label for="aq-reg-mobile">Mobile Number</label>
+        <input id="aq-reg-mobile" type="tel" value="${escapeHtml(customerMobile)}" disabled aria-disabled="true">
+
         <label for="aq-name">Full Name</label>
         <input id="aq-name" type="text"
           placeholder="Enter your full name">
@@ -993,9 +1015,22 @@
         <input id="aq-email" type="email"
           placeholder="Enter your email">
 
+        <label for="aq-address">Full Address</label>
+        <textarea id="aq-address" rows="3"
+          placeholder="House/flat, building, street, area and landmark"></textarea>
+
+        <label for="aq-pincode">Pincode</label>
+        <input id="aq-pincode" type="text" maxlength="6"
+          inputmode="numeric" autocomplete="postal-code"
+          placeholder="6-digit Indian pincode">
+
         <label for="aq-city">City</label>
         <input id="aq-city" type="text"
           placeholder="Enter your city">
+
+        <label for="aq-state">State</label>
+        <input id="aq-state" type="text"
+          placeholder="Enter your state">
 
         <button type="button" id="aq-register-otp"
           class="aq-primary">
@@ -1014,11 +1049,20 @@
         const email =
           document.getElementById("aq-email").value.trim();
 
+        const fullAddress =
+          document.getElementById("aq-address").value.trim();
+
+        const pincode =
+          document.getElementById("aq-pincode").value.trim();
+
         const city =
           document.getElementById("aq-city").value.trim();
 
-        if (!fullName || !email || !city) {
-          showMessage("Please enter your name, email and city.", true);
+        const state =
+          document.getElementById("aq-state").value.trim();
+
+        if (!fullName || !email || !fullAddress || !pincode || !city || !state) {
+          showMessage("Please complete all registration fields.", true);
           return;
         }
 
@@ -1027,10 +1071,18 @@
           return;
         }
 
+        if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+          showMessage("Enter a valid 6-digit Indian pincode.", true);
+          return;
+        }
+
         registrationDetails = {
           fullName: fullName,
           email: email,
+          fullAddress: fullAddress,
+          pincode: pincode,
           city: city,
+          state: state,
           customerType: "Household"
         };
 
@@ -1060,7 +1112,10 @@
 
         data.fullName = registrationDetails.fullName;
         data.email = registrationDetails.email;
+        data.fullAddress = registrationDetails.fullAddress;
+        data.pincode = registrationDetails.pincode;
         data.city = registrationDetails.city;
+        data.state = registrationDetails.state;
         data.customerType = "Household";
       }
 
