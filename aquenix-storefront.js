@@ -10,80 +10,30 @@
   "use strict";
 
   const products = {
-    "01": {
-      name: "Foaming Handwash",
-      category: "Personal Care",
-      image: "assets/product-foaming-handwash.jpg",
-      description: "AQUENIX Foaming Handwash concept, designed for a reusable foaming-pump bottle and matching tablet refill.",
-      format: "Planned format: Foaming pump bottle + refill tablet."
-    },
-    "02": {
-      name: "Floor Cleaner",
-      category: "Home Care",
-      image: "assets/product-floor-cleaner.jpg",
-      description: "AQUENIX Floor Cleaner concept for everyday household floor-cleaning needs.",
-      format: "Planned format: Reusable 1 L bottle + refill tablet."
-    },
-    "04": {
-      name: "Bathroom Cleaner",
-      category: "Home Care",
-      image: "assets/product-bathroom-cleaner.jpg",
-      description: "AQUENIX Bathroom Cleaner concept for routine bathroom surface cleaning.",
-      format: "Planned format: Reusable spray bottle + refill tablet."
-    },
-    "05": {
-      name: "Glass & Mirror Cleaner",
-      category: "Home Care",
-      image: "assets/product-glass-cleaner.jpg",
-      description: "AQUENIX Glass & Mirror Cleaner concept for household glass and mirror surfaces.",
-      format: "Planned format: Reusable spray bottle + refill tablet."
-    },
-    "07": {
-      name: "Multipurpose Cleaner",
-      category: "Home Care",
-      image: "assets/product-multipurpose-cleaner.jpg",
-      description: "AQUENIX Multipurpose Cleaner concept for selected everyday household cleaning tasks.",
-      format: "Planned format: Reusable spray bottle + refill tablet."
-    }
+    "01": { name:"Foaming Handwash", category:"Personal Care", image:"assets/product-foaming-handwash.jpg", description:"AQUENIX Foaming Handwash concept for a reusable foaming-pump bottle and matching tablet refill.", format:"Planned format: reusable foaming-pump bottle + matching refill tablet." },
+    "02": { name:"Floor Cleaner", category:"Home Care", image:"assets/product-floor-cleaner.jpg", description:"AQUENIX Floor Cleaner concept for everyday household floor cleaning.", format:"Planned format: reusable 1 L bottle + matching refill tablet." },
+    "03": { name:"Toilet Cleaner", category:"Home Care", image:"assets/toilet-specialty-care.jpg", description:"AQUENIX Toilet Cleaner concept. Final formulation and application method are under development.", format:"Planned format: reusable toilet-cleaner bottle + matching refill tablet." },
+    "04": { name:"Bathroom Cleaner", category:"Home Care", image:"assets/product-bathroom-cleaner.jpg", description:"AQUENIX Bathroom Cleaner concept for routine bathroom surface cleaning.", format:"Planned format: reusable spray bottle + matching refill tablet." },
+    "05": { name:"Glass & Mirror Cleaner", category:"Home Care", image:"assets/product-glass-cleaner.jpg", description:"AQUENIX Glass & Mirror Cleaner concept for household glass and mirror surfaces.", format:"Planned format: reusable fine-mist bottle + matching refill tablet." },
+    "06": { name:"Kitchen Cleaner", category:"Kitchen Care", image:"assets/dish-care.jpg", description:"AQUENIX Kitchen Cleaner concept for selected kitchen surfaces. Final use directions are under development.", format:"Planned format: reusable spray bottle + matching refill tablet." },
+    "07": { name:"Multi-Surface Cleaner", category:"Home Care", image:"assets/product-multipurpose-cleaner.jpg", description:"AQUENIX Multi-Surface Cleaner concept for selected everyday household surfaces.", format:"Planned format: reusable spray bottle + matching refill tablet." },
+    "08": { name:"Dishwash", category:"Kitchen Care", image:"assets/dish-care.jpg", description:"AQUENIX Dishwash concept for everyday dish-cleaning needs.", format:"Planned format: reusable dispensing format + matching refill tablet." },
+    "09": { name:"Tap/Limescale Cleaner", category:"Home Care", image:"assets/toilet-specialty-care.jpg", description:"AQUENIX Tap & Limescale Cleaner concept. Surface compatibility and use directions require validation.", format:"Planned format: reusable application bottle + matching refill tablet." },
+    "10": { name:"Laundry Detergent", category:"Laundry Care", image:"assets/laundry-fabric-care.jpg", description:"AQUENIX Laundry Detergent concept for household laundry.", format:"Planned format: measured-use refill format; final specifications under development." },
+    "11": { name:"Air Freshener", category:"Air Care", image:"assets/air-odour-care.jpg", description:"AQUENIX Air Freshener concept. Fragrance and delivery format are under development.", format:"Planned format: reusable air-care bottle + matching refill." },
+    "12": { name:"Odour Eliminator", category:"Air Care", image:"assets/air-odour-care.jpg", description:"AQUENIX Odour Eliminator concept for selected household odour-control applications.", format:"Planned format: reusable application bottle + matching refill." },
+    "13": { name:"Washing-machine Cleaner", category:"Laundry Care", image:"assets/appliance-care.jpg", description:"AQUENIX Washing-machine Cleaner concept for periodic appliance care.", format:"Planned format: measured tablet or refill dose; final instructions under development." },
+    "14": { name:"Stain Remover", category:"Laundry Care", image:"assets/laundry-fabric-care.jpg", description:"AQUENIX Stain Remover concept. Fabric compatibility and directions require validation.", format:"Planned format: matching refill product; final specifications under development." },
+    "15": { name:"Vehicle Cleaner", category:"Vehicle Care", image:"assets/vehicle-care.jpg", description:"AQUENIX Vehicle Cleaner concept for selected vehicle surfaces.", format:"Planned format: reusable application bottle + matching refill tablet." }
   };
 
   const categories = [
-    {
-      name: "Personal Care",
-      image: "assets/category-personal-care.jpg",
-      note: "1 product",
-      active: true
-    },
-    {
-      name: "Home Care",
-      image: "assets/category-home-care.jpg",
-      note: "4 products",
-      active: true
-    },
-    {
-      name: "Kitchen Care",
-      image: "assets/category-kitchen-care.jpg",
-      note: "Coming soon",
-      active: false
-    },
-    {
-      name: "Laundry Care",
-      image: "assets/category-laundry-care.jpg",
-      note: "Coming soon",
-      active: false
-    },
-    {
-      name: "Air Care",
-      image: "assets/category-air-care.jpg",
-      note: "Coming soon",
-      active: false
-    },
-    {
-      name: "Vehicle Care",
-      image: "assets/category-vehicle-care.jpg",
-      note: "Coming soon",
-      active: false
-    }
+    { name:"Personal Care", image:"assets/category-personal-care.jpg", note:"1 product", active:true },
+    { name:"Home Care", image:"assets/category-home-care.jpg", note:"6 products", active:true },
+    { name:"Kitchen Care", image:"assets/category-kitchen-care.jpg", note:"2 products", active:true },
+    { name:"Laundry Care", image:"assets/category-laundry-care.jpg", note:"3 products", active:true },
+    { name:"Air Care", image:"assets/category-air-care.jpg", note:"2 products", active:true },
+    { name:"Vehicle Care", image:"assets/category-vehicle-care.jpg", note:"1 product", active:true }
   ];
 
   const style = document.createElement("style");
@@ -129,7 +79,7 @@
     }
 
     .aq-section-heading h2 {
-      color: #173c36;
+      color: #073b78;
       font-size: clamp(28px, 4vw, 40px);
       margin: 8px 0;
     }
@@ -171,14 +121,14 @@
     .aq-category-card img {
       width: 100%;
       height: 190px;
-      object-fit: cover;
+      object-fit: contain; background:#f4f8fb;
       display: block;
     }
 
     .aq-category-card strong {
       display: block;
       padding: 13px 14px 3px;
-      color: #173c36;
+      color: #073b78;
       font-size: 16px;
     }
 
@@ -199,22 +149,22 @@
     .aq-home-button {
       display: inline-block;
       padding: 11px 19px;
-      border: 1px solid #173c36;
+      border: 1px solid #073b78;
       border-radius: 25px;
       background: white;
-      color: #173c36;
+      color: #073b78;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .aq-home-button {
-      background: #153d35;
+      background: #073b78;
       color: white;
     }
 
     .aq-home-button:hover {
-      background: #087f75;
+      background: #087AC0;
       color: white;
     }
 
@@ -223,7 +173,7 @@
     }
 
     .aq-store-title {
-      color: #173c36;
+      color: #073b78;
       font-size: 32px;
       margin: 0 0 5px;
     }
@@ -258,7 +208,7 @@
     }
 
     .products li.aq-clickable-product:focus-visible {
-      outline: 3px solid #087f75;
+      outline: 3px solid #087AC0;
       outline-offset: 3px;
     }
 
@@ -309,7 +259,7 @@
     .aq-detail-category {
       display: inline-block;
       background: #e8f1ed;
-      color: #153d35;
+      color: #073b78;
       padding: 7px 13px;
       border-radius: 20px;
       font-size: 12px;
@@ -318,7 +268,7 @@
     }
 
     .aq-detail h3 {
-      color: #173c36;
+      color: #073b78;
       font-size: clamp(27px, 4vw, 39px);
       line-height: 1.2;
       margin: 8px 0 15px;
@@ -332,9 +282,9 @@
     }
 
     .aq-detail-format {
-      color: #173c36;
+      color: #073b78;
       background: #f1f7f4;
-      border-left: 4px solid #087f75;
+      border-left: 4px solid #087AC0;
       padding: 13px 15px;
       border-radius: 5px;
       margin: 20px 0;
@@ -364,24 +314,24 @@
       min-width: 145px;
       padding: 15px 18px;
       border-radius: 10px;
-      border: 1px solid #153d35;
+      border: 1px solid #073b78;
       cursor: pointer;
       font-size: 15px;
       font-weight: 750;
     }
 
     .aq-detail-starter {
-      background: #153d35;
+      background: #073b78;
       color: white;
     }
 
     .aq-detail-starter:hover {
-      background: #087f75;
+      background: #087AC0;
     }
 
     .aq-detail-refill {
       background: white;
-      color: #153d35;
+      color: #073b78;
     }
 
     .aq-detail-refill:disabled {
@@ -743,7 +693,7 @@
 
       const status = document.createElement("span");
       status.className = "aq-detail-status";
-      status.textContent = "Development-stage product concept";
+      status.textContent = "Illustrative development-stage concept";
 
       const actions = document.createElement("div");
       actions.className = "aq-detail-actions";
@@ -785,7 +735,7 @@
       const smallNote = document.createElement("p");
       smallNote.className = "aq-detail-small-note";
       smallNote.textContent =
-        "Product formulation, testing, packaging, final price and specifications are still under development. Not available for sale yet.";
+        "Illustrative website visual only. Final product-specific artwork, formulation, testing, packaging, price and specifications are under development. Not available for sale yet.";
 
       actions.append(starter, refill);
 
