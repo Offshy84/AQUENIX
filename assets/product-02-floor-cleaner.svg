@@ -11,7 +11,7 @@
 <path d="M158 497 H442" stroke="#087ac0" stroke-width="3"/><path d="M158 503 H442" stroke="#398d25" stroke-width="2"/>
 <path d="M300 350 C286 371 270 389 270 408 C270 428 284 441 300 441 C316 441 330 428 330 408 C330 389 314 371 300 350 Z" fill="#087ac0"/><path d="M300 402 C313 395 327 400 332 412 C327 429 313 440 300 441 C300 427 300 414 300 402 Z" fill="#398d25"/>
 <text x="300" y="480" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" letter-spacing="1.4" fill="#101820">AQUENIX</text><text x="300" y="540" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="800" fill="#101820">FLOOR CLEANER</text>
-<text x="300" y="574" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing=".6" fill="#101820">DEVELOPMENT CONCEPT</text>
-<text x="300" y="594" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#101820">TABLET + WATER REFILL</text>
-<text x="300" y="626" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#101820">1 L</text>
+<text x="300" y="574" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing=".6" fill="#101820">DEVELOPMENT CONCEPT</text>
+<text x="300" y="594" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#101820">TABLET + WATER REFILL</text>
+<text x="300" y="626" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#101820">1 L</text>
 </svg>
