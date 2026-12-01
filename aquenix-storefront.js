@@ -9,22 +9,25 @@
 (() => {
   "use strict";
 
+  const PRODUCT_FALLBACK = "assets/product-image-fallback.svg";
+  const CATEGORY_FALLBACK = "assets/category-image-fallback.svg";
+
   const products = {
-    "01": { name:"Foaming Handwash", category:"Personal Care", image:"assets/product-foaming-handwash.jpg", description:"AQUENIX Foaming Handwash concept for a reusable foaming-pump bottle and matching tablet refill.", format:"Planned format: reusable foaming-pump bottle + matching refill tablet." },
-    "02": { name:"Floor Cleaner", category:"Home Care", image:"assets/product-floor-cleaner.jpg", description:"AQUENIX Floor Cleaner concept for everyday household floor cleaning.", format:"Planned format: reusable 1 L bottle + matching refill tablet." },
-    "03": { name:"Toilet Cleaner", category:"Home Care", image:"assets/toilet-specialty-care.jpg", description:"AQUENIX Toilet Cleaner concept. Final formulation and application method are under development.", format:"Planned format: reusable toilet-cleaner bottle + matching refill tablet." },
-    "04": { name:"Bathroom Cleaner", category:"Home Care", image:"assets/product-bathroom-cleaner.jpg", description:"AQUENIX Bathroom Cleaner concept for routine bathroom surface cleaning.", format:"Planned format: reusable spray bottle + matching refill tablet." },
-    "05": { name:"Glass & Mirror Cleaner", category:"Home Care", image:"assets/product-glass-cleaner.jpg", description:"AQUENIX Glass & Mirror Cleaner concept for household glass and mirror surfaces.", format:"Planned format: reusable fine-mist bottle + matching refill tablet." },
-    "06": { name:"Kitchen Cleaner", category:"Kitchen Care", image:"assets/dish-care.jpg", description:"AQUENIX Kitchen Cleaner concept for selected kitchen surfaces. Final use directions are under development.", format:"Planned format: reusable spray bottle + matching refill tablet." },
-    "07": { name:"Multi-Surface Cleaner", category:"Home Care", image:"assets/product-multipurpose-cleaner.jpg", description:"AQUENIX Multi-Surface Cleaner concept for selected everyday household surfaces.", format:"Planned format: reusable spray bottle + matching refill tablet." },
-    "08": { name:"Dishwash", category:"Kitchen Care", image:"assets/dish-care.jpg", description:"AQUENIX Dishwash concept for everyday dish-cleaning needs.", format:"Planned format: reusable dispensing format + matching refill tablet." },
-    "09": { name:"Tap/Limescale Cleaner", category:"Home Care", image:"assets/toilet-specialty-care.jpg", description:"AQUENIX Tap & Limescale Cleaner concept. Surface compatibility and use directions require validation.", format:"Planned format: reusable application bottle + matching refill tablet." },
-    "10": { name:"Laundry Detergent", category:"Laundry Care", image:"assets/laundry-fabric-care.jpg", description:"AQUENIX Laundry Detergent concept for household laundry.", format:"Planned format: measured-use refill format; final specifications under development." },
-    "11": { name:"Air Freshener", category:"Air Care", image:"assets/air-odour-care.jpg", description:"AQUENIX Air Freshener concept. Fragrance and delivery format are under development.", format:"Planned format: reusable air-care bottle + matching refill." },
-    "12": { name:"Odour Eliminator", category:"Air Care", image:"assets/air-odour-care.jpg", description:"AQUENIX Odour Eliminator concept for selected household odour-control applications.", format:"Planned format: reusable application bottle + matching refill." },
-    "13": { name:"Washing-machine Cleaner", category:"Laundry Care", image:"assets/appliance-care.jpg", description:"AQUENIX Washing-machine Cleaner concept for periodic appliance care.", format:"Planned format: measured tablet or refill dose; final instructions under development." },
-    "14": { name:"Stain Remover", category:"Laundry Care", image:"assets/laundry-fabric-care.jpg", description:"AQUENIX Stain Remover concept. Fabric compatibility and directions require validation.", format:"Planned format: matching refill product; final specifications under development." },
-    "15": { name:"Vehicle Cleaner", category:"Vehicle Care", image:"assets/vehicle-care.jpg", description:"AQUENIX Vehicle Cleaner concept for selected vehicle surfaces.", format:"Planned format: reusable application bottle + matching refill tablet." }
+    "01": { name:"Foaming Handwash", category:"Personal Care", image:"assets/product-01-foaming-handwash.svg", description:"AQUENIX Foaming Handwash development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"250 ml slim rounded bottle with black foaming pump; tablet + water refill concept." },
+    "02": { name:"Floor Cleaner", category:"Home Care", image:"assets/product-02-floor-cleaner.svg", description:"AQUENIX Floor Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"1 L wide rectangular ergonomic bottle with a stable base and black measuring cap; tablet + water refill concept." },
+    "03": { name:"Toilet Cleaner", category:"Home Care", image:"assets/product-03-toilet-cleaner.svg", description:"AQUENIX Toilet Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml angled-neck toilet bottle with black precision angled nozzle; tablet + water refill concept." },
+    "04": { name:"Bathroom Cleaner", category:"Home Care", image:"assets/product-04-bathroom-cleaner.svg", description:"AQUENIX Bathroom Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml finger-shaped precision bottle; 218 mm × 93 mm × 51 mm; black trigger; tablet + water refill concept." },
+    "05": { name:"Glass & Mirror Cleaner", category:"Home Care", image:"assets/product-05-glass-mirror-cleaner.svg", description:"AQUENIX Glass & Mirror Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml finger-shaped precision bottle; 218 mm × 93 mm × 51 mm; black fine-mist trigger; tablet + water refill concept." },
+    "06": { name:"Kitchen Cleaner", category:"Kitchen Care", image:"assets/product-06-kitchen-cleaner.svg", description:"AQUENIX Kitchen Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml compact broad-shoulder spray bottle with black trigger; tablet + water refill concept." },
+    "07": { name:"Multi-Surface Cleaner", category:"Home Care", image:"assets/product-07-multi-surface-cleaner.svg", description:"AQUENIX Multi-Surface Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml finger-shaped precision bottle; 218 mm × 93 mm × 51 mm; black trigger; tablet + water refill concept." },
+    "08": { name:"Dishwash", category:"Kitchen Care", image:"assets/product-08-dishwash.svg", description:"AQUENIX Dishwash development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml curved squeeze bottle with narrow dispensing neck and black flip-top; tablet + water refill concept." },
+    "09": { name:"Tap/Limescale Cleaner", category:"Home Care", image:"assets/product-09-tap-limescale-cleaner.svg", description:"AQUENIX Tap/Limescale Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml finger-shaped precision bottle; 218 mm × 93 mm × 51 mm; black precision trigger; tablet + water refill concept." },
+    "10": { name:"Laundry Detergent", category:"Laundry Care", image:"assets/product-10-laundry-detergent.svg", description:"AQUENIX Laundry Detergent development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"1 L broad rectangular bottle with integrated handle and black measuring cap; tablet + water refill concept." },
+    "11": { name:"Air Freshener", category:"Air Care", image:"assets/product-11-air-freshener.svg", description:"AQUENIX Air Freshener development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"250–500 ml tall slim cylindrical bottle with black fine-mist sprayer; fragrance and final refill dose remain under development." },
+    "12": { name:"Odour Eliminator", category:"Air Care", image:"assets/product-12-odour-eliminator.svg", description:"AQUENIX Odour Eliminator development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"250–500 ml compact rounded-rectangle bottle with black fine-mist trigger; final refill dose remains under development." },
+    "13": { name:"Washing-machine Cleaner", category:"Laundry Care", image:"assets/product-13-washing-machine-cleaner.svg", description:"AQUENIX Washing-machine Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"250–500 ml short wide cylindrical bottle with black screw cap; tablet dose and instructions remain under development." },
+    "14": { name:"Stain Remover", category:"Laundry Care", image:"assets/product-14-stain-remover.svg", description:"AQUENIX Stain Remover development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml finger-shaped precision bottle; 218 mm × 93 mm × 51 mm; black trigger; tablet + water refill concept." },
+    "15": { name:"Vehicle Cleaner", category:"Vehicle Care", image:"assets/product-15-vehicle-cleaner.svg", description:"AQUENIX Vehicle Cleaner development-stage product concept. Final formulation, product instructions and packaging specifications remain under validation.", format:"500 ml ergonomic grip-sided bottle with black adjustable trigger; tablet + water refill concept." }
   };
 
   const categories = [
@@ -35,6 +38,21 @@
     { name:"Air Care", image:"assets/category-air-care.jpg", note:"2 products", active:true },
     { name:"Vehicle Care", image:"assets/category-vehicle-care.jpg", note:"1 product", active:true }
   ];
+
+  function setImageWithFallback(image, src, fallback, alt) {
+    image.alt = alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      if (image.dataset.fallbackApplied) {
+        image.hidden = true;
+        return;
+      }
+      image.dataset.fallbackApplied = "true";
+      image.src = fallback;
+    });
+    image.src = src;
+  }
 
   const style = document.createElement("style");
 
@@ -248,7 +266,10 @@
     .aq-detail-image {
       width: 100%;
       height: 430px;
+      max-height: 62vh;
       object-fit: contain;
+      object-position: center;
+      background: #f4f8fb;
       display: block;
     }
 
@@ -480,8 +501,7 @@
       const image = card.querySelector(".product-image");
 
       if (image) {
-        image.src = item.image;
-        image.alt = "AQUENIX " + item.name + " concept";
+        setImageWithFallback(image, item.image, PRODUCT_FALLBACK, "AQUENIX " + item.name + " development concept bottle");
       }
 
       card.classList.add("aq-clickable-product");
@@ -503,8 +523,7 @@
       button.disabled = !item.active;
 
       const image = document.createElement("img");
-      image.src = item.image;
-      image.alt = item.name;
+      setImageWithFallback(image, item.image, CATEGORY_FALLBACK, item.name + " category concept");
 
       const title = document.createElement("strong");
       title.textContent = item.name;
@@ -649,8 +668,8 @@
 
       const image = document.createElement("img");
       image.className = "aq-detail-image";
-      image.src = item.image;
-      image.alt = "AQUENIX " + item.name + " product concept";
+      setImageWithFallback(image, item.image, PRODUCT_FALLBACK, "AQUENIX " + item.name + " development concept bottle");
+      image.loading = "eager";
 
       imageWrap.appendChild(image);
 
