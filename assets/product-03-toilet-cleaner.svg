@@ -8,10 +8,10 @@
 <path d="M255 260 L225 205 L190 155 Q180 140 195 128 L240 98 Q260 85 275 105 L320 165 L350 220 V285 Z" fill="url(#cap)" stroke="#05080b" stroke-width="5"/><path d="M175 125 L220 92 Q240 78 255 96 L275 120 L220 164 L195 150 Z" fill="#0a0e12" stroke="#05080b" stroke-width="5"/><rect x="260" y="235" width="95" height="45" rx="10" fill="#101418"/><path d="M180 360 L150 290 Q138 260 160 240 L225 185 Q250 165 275 190 L330 250 L395 275 Q430 295 430 335 V735 Q430 780 385 780 H215 Q170 780 170 735 V400 Z" fill="url(#glass)" stroke="#628f9d" stroke-width="7" fill-rule="nonzero"/>
 <path d="M140 575 H460 V775 H140 Z" fill="url(#liquid)" opacity=".28" clip-path="url(#bodyClip)"/>
 <path d="M210 330 C190 455 200 640 220 720" fill="none" stroke="#ffffff" stroke-width="13" opacity=".6" stroke-linecap="round"/><path d="M390 345 C410 470 398 635 380 715" fill="none" stroke="#ffffff" stroke-width="8" opacity=".38" stroke-linecap="round"/>
-<path d="M178 582 H422" stroke="#087ac0" stroke-width="3"/><path d="M178 588 H422" stroke="#398d25" stroke-width="2"/>
-<path d="M300 435 C286 456 270 474 270 493 C270 513 284 526 300 526 C316 526 330 513 330 493 C330 474 314 456 300 435 Z" fill="#087ac0"/><path d="M300 487 C313 480 327 484 332 496 C327 513 313 524 300 526 C300 512 300 500 300 487 Z" fill="#398d25"/>
-<text x="300" y="565" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" letter-spacing="1.4" fill="#073b78">AQUENIX</text><text x="300" y="535" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="800" fill="#101820">TOILET CLEANER</text>
-<text x="300" y="581" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing=".6" fill="#101820">DEVELOPMENT CONCEPT</text>
-<text x="300" y="600" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#101820">TABLET + WATER REFILL</text>
-<text x="300" y="637" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#101820">500 ml</text>
+<path d="M178 497 H422" stroke="#087ac0" stroke-width="3"/><path d="M178 503 H422" stroke="#398d25" stroke-width="2"/>
+<path d="M300 350 C286 371 270 389 270 408 C270 428 284 441 300 441 C316 441 330 428 330 408 C330 389 314 371 300 350 Z" fill="#087ac0"/><path d="M300 402 C313 395 327 400 332 412 C327 429 313 440 300 441 C300 427 300 414 300 402 Z" fill="#398d25"/>
+<text x="300" y="480" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" letter-spacing="1.4" fill="#101820">AQUENIX</text><text x="300" y="540" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="800" fill="#101820">TOILET CLEANER</text>
+<text x="300" y="574" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing=".6" fill="#101820">DEVELOPMENT CONCEPT</text>
+<text x="300" y="594" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#101820">TABLET + WATER REFILL</text>
+<text x="300" y="626" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#101820">500 ml</text>
 </svg>
