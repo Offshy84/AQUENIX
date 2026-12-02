@@ -964,12 +964,12 @@
         <h3>Welcome Back!</h3>
 
         <p class="aq-muted">
-          Your verification code will be sent to your registered email address.
+          Development testing only. No SMS or email will be sent.
         </p>
 
         <button type="button" id="aq-send-otp"
           class="aq-primary">
-          Send Email OTP
+          Start Development Verification
         </button>
 
         <div id="aq-otp-area"></div>
@@ -1011,13 +1011,17 @@
           inputmode="numeric" autocomplete="postal-code"
           placeholder="6-digit Indian pincode">
 
-        <label for="aq-city">City</label>
-        <input id="aq-city" type="text"
-          placeholder="Enter your city">
+        <p id="aq-pincode-status" class="aq-muted">
+          Enter PIN code to fetch City and State automatically.
+        </p>
+
+        <label for="aq-city">City / District</label>
+        <input id="aq-city" type="text" readonly
+          placeholder="Auto-filled from PIN code">
 
         <label for="aq-state">State</label>
-        <input id="aq-state" type="text"
-          placeholder="Enter your state">
+        <input id="aq-state" type="text" readonly
+          placeholder="Auto-filled from PIN code">
 
         <button type="button" id="aq-register-otp"
           class="aq-primary">
@@ -1027,6 +1031,10 @@
         <div id="aq-otp-area"></div>
       </div>
     `;
+
+    const pincodeInput = document.getElementById("aq-pincode");
+    pincodeInput.addEventListener("change", lookupRegistrationPincode);
+    pincodeInput.addEventListener("blur", lookupRegistrationPincode);
 
     document.getElementById("aq-register-otp")
       .addEventListener("click", function () {
@@ -1078,7 +1086,45 @@
   }
 
   // ---------------------------------------------------
-  // SEND OTP
+  // PIN CODE LOOKUP
+  // ---------------------------------------------------
+
+  async function lookupRegistrationPincode() {
+    const pincode = document.getElementById("aq-pincode").value.trim();
+    const status = document.getElementById("aq-pincode-status");
+    const cityField = document.getElementById("aq-city");
+    const stateField = document.getElementById("aq-state");
+
+    cityField.value = "";
+    stateField.value = "";
+
+    if (!pincode) {
+      status.textContent = "Enter PIN code to fetch City and State automatically.";
+      return;
+    }
+    if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+      status.textContent = "Please enter a valid 6-digit Indian PIN code.";
+      showMessage("Enter a valid 6-digit Indian PIN code.", true);
+      return;
+    }
+
+    status.textContent = "Looking up PIN code...";
+    try {
+      const result = await jsonp("lookupPincode", { pincode: pincode });
+      if (!result.success || !result.city || !result.state) {
+        throw new Error(result.message || "PIN code details could not be found.");
+      }
+      cityField.value = result.city;
+      stateField.value = result.state;
+      status.textContent = "City and State fetched successfully.";
+    } catch (error) {
+      status.textContent = error.message;
+      showMessage(error.message, true);
+    }
+  }
+
+  // ---------------------------------------------------
+  // SEND DEVELOPMENT OTP
   // ---------------------------------------------------
 
   async function sendCustomerOtp() {
@@ -1108,11 +1154,15 @@
 
       const response = await jsonp("sendOtp", data);
 
+      if (!response.success) {
+        throw new Error(response.message || "Unable to start development verification.");
+      }
+
       otpSent = true;
-      showOtpForm(response.maskedEmail);
+      showOtpForm();
 
       showMessage(
-        "Verification code sent to " + response.maskedEmail,
+        "Development verification is ready. No SMS or email was sent. Use OTP 123456.",
         false
       );
 
@@ -1127,16 +1177,16 @@
   // OTP FORM
   // ---------------------------------------------------
 
-  function showOtpForm(maskedEmail) {
+  function showOtpForm() {
     const area = document.getElementById("aq-otp-area");
 
     area.innerHTML = `
       <div class="aq-form">
         <p class="aq-muted">
-          Enter the 6-digit code sent to ${escapeHtml(maskedEmail || "your email")}.
+          DEVELOPMENT TEST ONLY: No code is sent. Enter the fixed test OTP 123456.
         </p>
 
-        <label for="aq-otp">Email Verification Code</label>
+        <label for="aq-otp">Development OTP</label>
         <input id="aq-otp"
           type="text"
           maxlength="6"
@@ -1170,7 +1220,7 @@
     }
 
     busy = true;
-    showMessage("Verifying your email...", false);
+    showMessage("Verifying development OTP...", false);
 
     try {
       const response = await jsonp("verifyOtp", {
@@ -1188,6 +1238,8 @@
       starterKitPurchases = cleanPurchaseFlags(
         response.starterKitPurchases || {}
       );
+      const customerDetails = response.customerDetails || {};
+      customerName = customerDetails.fullName || customerName;
 
       customerStatus = response.existing ? "existing" : "new";
       saveLookupSession();
@@ -1197,15 +1249,22 @@
         <div class="aq-form">
           <h3>Verification Successful</h3>
           <p class="aq-success">
-            ${escapeHtml(response.message || "Your email is verified.")}
+            ${escapeHtml(response.message || "Development verification successful.")}
           </p>
+          <p><strong>Name:</strong> ${escapeHtml(customerDetails.fullName || "")}</p>
+          <p><strong>Mobile:</strong> ${escapeHtml(customerDetails.mobile || customerMobile)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(customerDetails.email || "")}</p>
+          <p><strong>Address:</strong> ${escapeHtml(customerDetails.fullAddress || "")}</p>
+          <p><strong>PIN:</strong> ${escapeHtml(customerDetails.pincode || "")}</p>
+          <p><strong>City:</strong> ${escapeHtml(customerDetails.city || "")}</p>
+          <p><strong>State:</strong> ${escapeHtml(customerDetails.state || "")}</p>
           <p class="aq-muted">
-            You can now continue to demo checkout.
+            Customer details are now confirmed. You can continue to demo checkout.
           </p>
         </div>
       `;
 
-      showMessage("Email verified successfully.", false);
+      showMessage("Development OTP verified successfully.", false);
       renderCart();
       refreshRefillAccess();
 
@@ -1224,7 +1283,7 @@
     if (busy) return;
 
     if (!verified || !sessionToken) {
-      showMessage("Please verify your email first.", true);
+      showMessage("Please complete development OTP verification first.", true);
       return;
     }
 
