@@ -8,7 +8,7 @@
   "use strict";
 
   const SHEET_ENDPOINT =
-    "https://script.google.com/macros/s/AKfycbyTr1d5oHLsrjDNqnPd7C5WYkkS5p1m0H13VJfgjTW1_mc4SgS9CUFEEcHiTRZZ-MNp/exec";
+    "https://script.google.com/macros/s/AKfycbwTyVfXtnnS4KIp7mDsCGkzMJfR7B0y-oBO5BJdHH3Bb8KnIFF2vRllz9LworhV1T_X/exec";
 
   const PRODUCTS = {
     "01": { name: "Foaming Handwash", price: 149 },
