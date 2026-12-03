@@ -37,6 +37,7 @@
   let sessionToken = "";
   let customerMobile = "";
   let customerName = "";
+  let customerProfile = {};
   let customerType = "Household";
   let starterKitPurchases = {};
   let customerStatus = "";
@@ -1312,24 +1313,8 @@
       saveLookupSession();
       updateWelcomePanel();
 
-      document.getElementById("aq-customer-area").innerHTML = `
-        <div class="aq-form">
-          <h3>Verification Successful</h3>
-          <p class="aq-success">
-            ${escapeHtml(response.message || "Development verification successful.")}
-          </p>
-          <p><strong>Name:</strong> ${escapeHtml(customerDetails.fullName || "")}</p>
-          <p><strong>Mobile:</strong> ${escapeHtml(customerDetails.mobile || customerMobile)}</p>
-          <p><strong>Email:</strong> ${escapeHtml(customerDetails.email || "")}</p>
-          <p><strong>Address:</strong> ${escapeHtml(customerDetails.fullAddress || "")}</p>
-          <p><strong>PIN:</strong> ${escapeHtml(customerDetails.pincode || "")}</p>
-          <p><strong>City:</strong> ${escapeHtml(customerDetails.city || "")}</p>
-          <p><strong>State:</strong> ${escapeHtml(customerDetails.state || "")}</p>
-          <p class="aq-muted">
-            Customer details are now confirmed. You can continue to demo checkout.
-          </p>
-        </div>
-      `;
+      customerProfile = Object.assign({}, customerDetails);
+      showVerifiedCustomerProfile(customerProfile);
 
       showMessage("Development OTP verified successfully.", false);
       renderCart();
@@ -1339,6 +1324,120 @@
       showMessage(error.message, true);
     } finally {
       busy = false;
+    }
+  }
+
+  // ---------------------------------------------------
+  // CUSTOMER PROFILE EDITING
+  // Existing customers can update their saved details after OTP.
+  // Mobile is the account identifier and requires a separate
+  // verification process to change; it is not edited in this form.
+  // ---------------------------------------------------
+
+  function showVerifiedCustomerProfile(profile) {
+    const area = document.getElementById("aq-customer-area");
+    const categories = Array.isArray(profile.interestedCategories)
+      ? profile.interestedCategories.join(", ")
+      : (profile.interestedCategories || "");
+
+    area.innerHTML = `
+      <div class="aq-form">
+        <h3>Your AQUENIX Profile</h3>
+        <p class="aq-muted">You can update your details whenever you move or change your contact information.</p>
+
+        <label for="aq-profile-name">Full Name</label>
+        <input id="aq-profile-name" type="text" maxlength="120" value="${escapeHtml(profile.fullName || "")}">
+
+        <label for="aq-profile-mobile">Registered Mobile Number</label>
+        <input id="aq-profile-mobile" type="tel" value="${escapeHtml(profile.mobile || customerMobile)}" disabled>
+        <p class="aq-muted">Changing the registered mobile requires a separate OTP verification.</p>
+
+        <label for="aq-profile-email">Email Address</label>
+        <input id="aq-profile-email" type="email" maxlength="160" value="${escapeHtml(profile.email || "")}">
+
+        <label for="aq-profile-type">Customer Type</label>
+        <select id="aq-profile-type">
+          <option value="Household" ${(profile.customerType || "Household") === "Household" ? "selected" : ""}>Household</option>
+          <option value="B2B" ${profile.customerType === "B2B" ? "selected" : ""}>Business (B2B)</option>
+        </select>
+
+        <label for="aq-profile-address">Full Address</label>
+        <textarea id="aq-profile-address" rows="3" maxlength="500">${escapeHtml(profile.fullAddress || "")}</textarea>
+
+        <label for="aq-profile-pincode">PIN Code</label>
+        <input id="aq-profile-pincode" type="text" maxlength="6" inputmode="numeric" value="${escapeHtml(profile.pincode || "")}">
+
+        <label for="aq-profile-city">City / District</label>
+        <input id="aq-profile-city" type="text" maxlength="100" value="${escapeHtml(profile.city || "")}">
+
+        <label for="aq-profile-state">State</label>
+        <input id="aq-profile-state" type="text" maxlength="100" value="${escapeHtml(profile.state || "")}">
+
+        <label for="aq-profile-categories">Interested Product Categories</label>
+        <input id="aq-profile-categories" type="text" maxlength="500" value="${escapeHtml(categories)}" placeholder="Example: Home Care, Kitchen Care">
+
+        <label style="display:flex;align-items:center;gap:9px;margin:12px 0">
+          <input id="aq-profile-whatsapp" type="checkbox" ${profile.whatsappConsent === true ? "checked" : ""} style="width:auto">
+          I agree to receive AQUENIX updates on WhatsApp
+        </label>
+
+        <button type="button" id="aq-save-profile" class="aq-primary">Save Profile Changes</button>
+        <button type="button" id="aq-continue-profile" class="aq-secondary">Continue Without Changes</button>
+        <p id="aq-profile-message" class="aq-muted" role="status"></p>
+      </div>
+    `;
+
+    document.getElementById("aq-save-profile").addEventListener("click", saveCustomerProfile);
+    document.getElementById("aq-continue-profile").addEventListener("click", function () {
+      showMessage("Your customer profile is ready. You can continue to demo checkout.", false);
+    });
+  }
+
+  async function saveCustomerProfile() {
+    if (busy) return;
+    const data = {
+      sessionToken: sessionToken,
+      fullName: document.getElementById("aq-profile-name").value.trim(),
+      email: document.getElementById("aq-profile-email").value.trim(),
+      customerType: document.getElementById("aq-profile-type").value,
+      fullAddress: document.getElementById("aq-profile-address").value.trim(),
+      pincode: document.getElementById("aq-profile-pincode").value.trim(),
+      city: document.getElementById("aq-profile-city").value.trim(),
+      state: document.getElementById("aq-profile-state").value.trim(),
+      interestedCategories: document.getElementById("aq-profile-categories").value.trim(),
+      whatsappConsent: document.getElementById("aq-profile-whatsapp").checked ? "true" : "false"
+    };
+
+    if (!data.fullName || !data.email || !data.fullAddress || !data.city || !data.state) {
+      showMessage("Please complete your name, email, full address, city and state.", true);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      showMessage("Enter a valid email address.", true);
+      return;
+    }
+    if (!/^[1-9][0-9]{5}$/.test(data.pincode)) {
+      showMessage("Enter a valid 6-digit Indian PIN code.", true);
+      return;
+    }
+
+    busy = true;
+    const button = document.getElementById("aq-save-profile");
+    button.disabled = true;
+    showMessage("Saving your updated profile...", false);
+    try {
+      const response = await jsonp("updateProfile", data);
+      customerProfile = Object.assign({}, customerProfile, response.customerDetails || {});
+      customerName = customerProfile.fullName || data.fullName;
+      customerType = data.customerType;
+      showVerifiedCustomerProfile(customerProfile);
+      showMessage("Your AQUENIX profile has been updated successfully.", false);
+    } catch (error) {
+      showMessage(error.message, true);
+    } finally {
+      busy = false;
+      const currentButton = document.getElementById("aq-save-profile");
+      if (currentButton) currentButton.disabled = false;
     }
   }
 
