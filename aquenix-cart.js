@@ -1082,8 +1082,9 @@
         </p>
 
         <label for="aq-city">City / District</label>
-        <input id="aq-city" type="text" readonly
-          placeholder="Auto-filled from PIN code">
+        <input id="aq-city" type="text"
+          autocomplete="address-level2"
+          placeholder="Auto-filled from PIN code — you can edit">
 
         <label for="aq-state">State</label>
         <input id="aq-state" type="text" readonly
