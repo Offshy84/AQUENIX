@@ -456,11 +456,8 @@
       kit = "starter";
     }
 
-    if (kit === "refill" && !canUseRefill(id)) {
-      showLockedMessage();
-      openWelcomePanel();
-      return;
-    }
+    // Refill can be placed in the cart first; checkout validation below
+    // requires its matching Starter Kit unless one was previously purchased.
 
     const existing = cart.find(function (item) {
       return item.id === id && item.kit === kit;
