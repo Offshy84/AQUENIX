@@ -31,7 +31,6 @@
   const LOCKED_MESSAGE =
     "Pehle Starter Kit se Suru Kare, Product aapke mutabik kaam kr rha he ki nahi vo dekhe fir refill apply kare, Dhanyawad ";
 
-  const STORAGE_KEY = "aquenix_customer_lookup_v1";
 
   let cart = [];
   let verified = false;
@@ -126,36 +125,17 @@
     return clean;
   }
 
+  // Customer status and purchase permissions are never restored from
+  // browser storage. The backend is the source of truth; OTP verification
+  // returns the customer's saved details and Starter Kit purchase history.
   function saveLookupSession() {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
-        mobile: customerMobile,
-        status: customerStatus,
-        purchases: starterKitPurchases
-      }));
-    } catch (error) {
-      // The current page session still works if storage is unavailable.
-    }
+    return;
   }
 
   function restoreLookupSession() {
-    try {
-      const saved = JSON.parse(
-        sessionStorage.getItem(STORAGE_KEY) || "null"
-      );
-
-      if (!saved || !/^[6-9][0-9]{9}$/.test(saved.mobile || "")) {
-        return;
-      }
-
-      customerMobile = saved.mobile;
-      customerStatus = saved.status || "";
-      starterKitPurchases = cleanPurchaseFlags(saved.purchases);
-
-      updateWelcomePanel();
-    } catch (error) {
-      // Ignore invalid or unavailable session storage.
-    }
+    customerMobile = "";
+    customerStatus = "";
+    starterKitPurchases = cleanPurchaseFlags({});
   }
 
   async function lookupHomepageCustomer() {
@@ -173,10 +153,13 @@
     }
 
     busy = true;
-    message.textContent = "Checking your AQUENIX account...";
+    input.disabled = true;
+    message.textContent = "Checking your number securely...";
     message.className = "aq-home-message";
 
     try {
+      // This request goes to the Apps Script backend, which checks Sheet1.
+      // The browser receives only existing/new status, never the saved name.
       const response = await jsonp("checkCustomer", {
         mobile: mobile
       });
@@ -184,9 +167,8 @@
       customerMobile = mobile;
       customerStatus = response.existing ? "existing" : "new";
 
-      starterKitPurchases = response.existing
-        ? cleanPurchaseFlags(response.starterKitPurchases)
-        : cleanPurchaseFlags({});
+      // Purchase permissions and personal details are loaded only after OTP.
+      starterKitPurchases = cleanPurchaseFlags({});
 
       saveLookupSession();
       updateWelcomePanel();
@@ -210,6 +192,8 @@
       }
 
     } catch (error) {
+      input.disabled = false;
+      input.focus();
       message.textContent = error.message;
       message.className = "aq-home-message aq-error";
     } finally {
@@ -292,6 +276,7 @@
       const field = event.target;
       field.value = field.value.replace(/\\D/g, "").slice(0, 10);
       if (/^[6-9][0-9]{9}$/.test(field.value) && !busy) {
+        // Lock the 10-digit number while the backend checks it.
         lookupHomepageCustomer();
       }
     });
