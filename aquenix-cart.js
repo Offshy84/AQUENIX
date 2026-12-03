@@ -393,6 +393,43 @@
       hasStarterInCart(id);
   }
 
+  // Cart-level rule: every refill must have its matching Starter Kit
+  // either in this cart or in the customer's previously recorded purchases.
+  function getMissingStarterKitIds() {
+    const missing = [];
+
+    cart.forEach(function (item) {
+      if (
+        item.kit === "refill" &&
+        starterKitPurchases[item.id] !== true &&
+        !hasStarterInCart(item.id) &&
+        !missing.includes(item.id)
+      ) {
+        missing.push(item.id);
+      }
+    });
+
+    return missing;
+  }
+
+  function addMissingStarterKits() {
+    getMissingStarterKitIds().forEach(function (id) {
+      const existing = cart.find(function (item) {
+        return item.id === id && item.kit === "starter";
+      });
+
+      if (existing) {
+        existing.qty = Math.min(existing.qty + 1, 99);
+      } else {
+        cart.push({ id: id, kit: "starter", qty: 1 });
+      }
+    });
+
+    renderCart();
+    refreshRefillAccess();
+    showMessage("Matching Starter Kit(s) added. You can now continue.", false);
+  }
+
   // FIX: Do not call the wrapper through its own public callback.
   // The storefront replaces this callback with its own updater.
   function refreshRefillAccess() {
@@ -806,6 +843,35 @@
       });
     });
 
+    const missingStarterIds = getMissingStarterKitIds();
+    const warning = document.getElementById("aq-cart-refill-warning");
+    if (warning) warning.remove();
+
+    if (missingStarterIds.length) {
+      const warningBox = document.createElement("div");
+      warningBox.id = "aq-cart-refill-warning";
+      warningBox.setAttribute("role", "alert");
+      warningBox.style.cssText =
+        "margin:14px 0;padding:12px;border:1px solid #e7b45a;" +
+        "border-radius:9px;background:#fff8e8;color:#684b12;font-size:13px;";
+      const names = missingStarterIds.map(function (id) {
+        return getProduct(id).name;
+      });
+      warningBox.innerHTML =
+        "<strong>Matching Starter Kit required</strong>" +
+        "<p style='margin:6px 0 10px'>Add a Starter Kit for: " +
+        escapeHtml(names.join(", ")) +
+        ". A refill cannot be checked out on its own.</p>" +
+        "<button type='button' id='aq-add-missing-starters' " +
+        "style='padding:9px 12px;border:0;border-radius:6px;" +
+        "background:#087AC0;color:#fff;font-weight:700;cursor:pointer'>" +
+        "Add Missing Starter Kit(s)</button>";
+      list.appendChild(warningBox);
+
+      document.getElementById("aq-add-missing-starters")
+        .addEventListener("click", addMissingStarterKits);
+    }
+
     updateCartCount();
   }
 
@@ -852,6 +918,21 @@
 
     if (!cart.length) {
       showMessage("Your cart is empty.", true);
+      return;
+    }
+
+    const missingStarterIds = getMissingStarterKitIds();
+    if (missingStarterIds.length) {
+      const names = missingStarterIds.map(function (id) {
+        return getProduct(id).name;
+      });
+      showMessage(
+        "Checkout blocked. Add the matching Starter Kit for: " +
+        names.join(", ") + ".",
+        true
+      );
+      const warning = document.getElementById("aq-cart-refill-warning");
+      if (warning) warning.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
