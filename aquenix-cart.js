@@ -154,8 +154,11 @@
 
     busy = true;
     input.disabled = true;
-    message.textContent = "Checking your number securely...";
-    message.className = "aq-home-message";
+
+    // Close the welcome popup immediately after the 10th valid digit.
+    // The backend lookup continues in the background.
+    closeWelcomePanel();
+    showHomeToast("Checking your AQUENIX account securely...");
 
     try {
       // This request goes to the Apps Script backend, which checks Sheet1.
@@ -179,9 +182,6 @@
         ? "Namaste! 🙏 Welcome back to AQUENIX!"
         : "Namaste! 🙏 Welcome to AQUENIX!";
 
-      message.textContent = greeting;
-      message.className = "aq-home-message aq-success";
-      closeWelcomePanel();
       showHomeToast(greeting);
 
       // If checkout is already open, continue with the customer
@@ -192,9 +192,12 @@
       }
 
     } catch (error) {
+      // If the backend request fails, reopen the popup so the customer
+      // can see the error and correct/retry the mobile number.
+      openWelcomePanel();
       input.disabled = false;
       input.focus();
-      message.textContent = error.message;
+      message.textContent = error.message || "Unable to check your number. Please try again.";
       message.className = "aq-home-message aq-error";
     } finally {
       busy = false;
