@@ -735,15 +735,11 @@
       refill.className = "aq-detail-refill";
       refill.textContent = "Refill";
 
-      const canRefill = () =>
-        typeof window.aqCanUseRefill === "function" &&
-        window.aqCanUseRefill(id);
-
-      refill.disabled = !canRefill();
-
-      refill.title = refill.disabled
-        ? "Purchase this product's Starter Kit first, or verify a previous purchase."
-        : "Add this product's refill pack.";
+      // Let customers add a refill to the cart; the cart itself
+      // will require the matching Starter Kit before checkout.
+      refill.disabled = false;
+      refill.title =
+        "Add this refill to your cart. A matching Starter Kit is required before checkout unless previously purchased.";
 
       refill.addEventListener("click", () => {
         if (typeof window.aqAddProduct === "function") {
@@ -789,14 +785,9 @@
 
       if (!id) return;
 
-      const allowed =
-        typeof window.aqCanUseRefill === "function" &&
-        window.aqCanUseRefill(id);
-
-      button.disabled = !allowed;
-      button.title = allowed
-        ? "Add this product's refill pack."
-        : "Purchase this product's Starter Kit first, or verify a previous purchase.";
+      button.disabled = false;
+      button.title =
+        "Add this refill to your cart. A matching Starter Kit is required before checkout unless previously purchased.";
     };
 
     // Page navigation
