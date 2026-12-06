@@ -293,6 +293,100 @@
       line-height: 1.65;
     }
 
+    .aq-starter-showcase {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+      gap: clamp(20px,4vw,42px);
+      align-items: center;
+      margin: 26px 0 12px;
+      padding: clamp(20px,4vw,36px);
+      border: 1px solid #d9e9e5;
+      border-radius: 22px;
+      background: linear-gradient(115deg,#f0f8ff,#f7fbf5);
+      box-shadow: 0 10px 28px #073b780d;
+    }
+
+    .aq-starter-visual {
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.8);
+    }
+
+    .aq-starter-visual img {
+      display: block;
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+    }
+
+    .aq-starter-copy h3 {
+      margin: 10px 0;
+      color: #073b78;
+      font-size: clamp(25px,3vw,34px);
+    }
+
+    .aq-starter-copy p {
+      color: #5e716b;
+      line-height: 1.7;
+    }
+
+    .aq-starter-tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 20px;
+      background: #fff4d9;
+      border: 1px solid #ead9ad;
+      color: #775d20;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .aq-starter-points {
+      display: grid;
+      gap: 9px;
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .aq-starter-points li {
+      color: #34574e;
+      line-height: 1.5;
+    }
+
+    .aq-starter-points li::before {
+      content: "✓";
+      color: #398d25;
+      font-weight: 800;
+      margin-right: 9px;
+    }
+
+    .aq-starter-cta {
+      display: inline-block;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 25px;
+      background: #073b78;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .aq-starter-cta:hover {
+      background: #087ac0;
+    }
+
+    .aq-starter-disclaimer {
+      margin-top: 13px !important;
+      font-size: 12px;
+      color: #7a8983 !important;
+    }
+
     .aq-navigation {
       display: flex;
       flex-wrap: wrap;
@@ -538,6 +632,20 @@
         margin-top: 24px;
       }
 
+      .aq-starter-showcase {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .aq-starter-visual {
+        min-height: 220px;
+      }
+
+      .aq-starter-visual img {
+        height: 230px;
+      }
+
       .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -757,6 +865,73 @@
     refillIntro.append(refillHeading, refillLead, refillGrid, refillNote);
     section.insertBefore(refillIntro, oldNav);
 
+    // Starter Kit concept showcase (development-stage, not a live offer)
+    const starterShowcase = document.createElement("section");
+    starterShowcase.className = "aq-starter-showcase";
+    starterShowcase.setAttribute("aria-labelledby", "aq-starter-heading");
+
+    const starterVisual = document.createElement("div");
+    starterVisual.className = "aq-starter-visual";
+    const starterImage = document.createElement("img");
+    setImageWithFallback(
+      starterImage,
+      products["02"].image,
+      PRODUCT_FALLBACK,
+      "AQUENIX Floor Cleaner bottle concept"
+    );
+    starterVisual.appendChild(starterImage);
+
+    const starterCopy = document.createElement("div");
+    starterCopy.className = "aq-starter-copy";
+
+    const starterTag = document.createElement("span");
+    starterTag.className = "aq-starter-tag";
+    starterTag.textContent = "STARTER KIT · DEVELOPMENT CONCEPT";
+
+    const starterHeading = document.createElement("h3");
+    starterHeading.id = "aq-starter-heading";
+    starterHeading.textContent = "Start with a bottle. Build a refill habit.";
+
+    const starterDescription = document.createElement("p");
+    starterDescription.textContent =
+      "The AQUENIX Starter Kit is being developed around a reusable bottle and matching concentrated refills, designed to make a refill-first cleaning routine easier to adopt.";
+
+    const starterPoints = document.createElement("ul");
+    starterPoints.className = "aq-starter-points";
+    [
+      "Reusable bottle concept with product-specific design.",
+      "Matching compact refill-pack concept.",
+      "Clear preparation guidance after formulation and testing are complete."
+    ].forEach(label => {
+      const point = document.createElement("li");
+      point.textContent = label;
+      starterPoints.appendChild(point);
+    });
+
+    const starterButton = document.createElement("button");
+    starterButton.type = "button";
+    starterButton.className = "aq-starter-cta";
+    starterButton.textContent = "Explore Floor Cleaner";
+    starterButton.addEventListener("click", () => {
+      navigate({ view: "product", productId: "02" });
+    });
+
+    const starterDisclaimer = document.createElement("p");
+    starterDisclaimer.className = "aq-starter-disclaimer";
+    starterDisclaimer.textContent =
+      "Concept preview only. Final kit contents, refill quantity, formulation, instructions, price and availability are not confirmed. This is not an order or purchase offer.";
+
+    starterCopy.append(
+      starterTag,
+      starterHeading,
+      starterDescription,
+      starterPoints,
+      starterButton,
+      starterDisclaimer
+    );
+    starterShowcase.append(starterVisual, starterCopy);
+    section.insertBefore(starterShowcase, oldNav);
+
     // Category page
 
     const listingView = document.createElement("div");
@@ -824,6 +999,7 @@
       categoryLead.hidden = false;
       categoryGrid.hidden = false;
       refillIntro.hidden = false;
+      starterShowcase.hidden = false;
       listingView.hidden = true;
       detailView.hidden = true;
       list.hidden = true;
@@ -845,6 +1021,7 @@
       categoryLead.hidden = true;
       categoryGrid.hidden = true;
       refillIntro.hidden = true;
+      starterShowcase.hidden = true;
       listingView.hidden = false;
       detailView.hidden = true;
       list.hidden = false;
@@ -883,6 +1060,7 @@
       categoryLead.hidden = true;
       categoryGrid.hidden = true;
       refillIntro.hidden = true;
+      starterShowcase.hidden = true;
       listingView.hidden = true;
       list.hidden = true;
       detailView.hidden = false;
