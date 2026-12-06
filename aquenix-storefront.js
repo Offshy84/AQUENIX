@@ -57,6 +57,11 @@
   const style = document.createElement("style");
 
   style.textContent = `
+    /* Respect the HTML hidden attribute even on elements with custom display styles. */
+    [hidden] {
+      display: none !important;
+    }
+
     body.aq-shopping-mode main > section:not(#products),
     body.aq-shopping-mode .proof,
     body.aq-shopping-mode footer {
