@@ -913,7 +913,7 @@
     starterButton.className = "aq-starter-cta";
     starterButton.textContent = "Explore Floor Cleaner";
     starterButton.addEventListener("click", () => {
-      navigate({ view: "product", productId: "02" });
+      navigate({ view: "product", id: "02", category: "Home Care" });
     });
 
     const starterDisclaimer = document.createElement("p");
