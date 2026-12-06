@@ -31,12 +31,12 @@
   };
 
   const categories = [
-    { name:"Personal Care", image:"assets/category-personal-care.jpg", note:"1 product", active:true },
-    { name:"Home Care", image:"assets/category-home-care.jpg", note:"6 products", active:true },
-    { name:"Kitchen Care", image:"assets/category-kitchen-care.jpg", note:"2 products", active:true },
-    { name:"Laundry Care", image:"assets/category-laundry-care.jpg", note:"3 products", active:true },
-    { name:"Air Care", image:"assets/category-air-care.jpg", note:"2 products", active:true },
-    { name:"Vehicle Care", image:"assets/category-vehicle-care.jpg", note:"1 product", active:true }
+    { name:"Personal Care", image:"assets/category-personal-care.jpg", note:"1 product", description:"Everyday hand-care concepts for your wash area.", active:true },
+    { name:"Home Care", image:"assets/category-home-care.jpg", note:"6 products", description:"Floor, toilet, bathroom and surface-cleaning concepts for everyday home care.", active:true },
+    { name:"Kitchen Care", image:"assets/category-kitchen-care.jpg", note:"2 products", description:"Cleaning concepts for kitchen surfaces and dishwashing.", active:true },
+    { name:"Laundry Care", image:"assets/category-laundry-care.jpg", note:"3 products", description:"Laundry and washing-machine care concepts for your home.", active:true },
+    { name:"Air Care", image:"assets/category-air-care.jpg", note:"2 products", description:"Air-freshening and odour-care concepts for indoor spaces.", active:true },
+    { name:"Vehicle Care", image:"assets/category-vehicle-care.jpg", note:"1 product", description:"A vehicle-cleaning concept for your car-care routine.", active:true }
   ];
 
   function setImageWithFallback(image, src, fallback, alt) {
@@ -208,6 +208,89 @@
       display: block;
       padding: 3px 14px 15px;
       color: #687a74;
+    }
+
+    .aq-home-category-title {
+      margin: 30px 0 12px;
+      color: #073b78;
+      font-size: clamp(23px, 3vw, 30px);
+      text-align: center;
+    }
+
+    .aq-home-category-lead {
+      margin: 0 auto 20px;
+      max-width: 720px;
+      text-align: center;
+      color: #687a74;
+    }
+
+    .aq-category-card em {
+      display: block;
+      padding: 0 14px 14px;
+      color: #61756e;
+      font-size: 12px;
+      font-style: normal;
+      line-height: 1.45;
+    }
+
+    .aq-refill-intro {
+      margin: 34px 0 10px;
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid #d8e9ee;
+      border-radius: 22px;
+      background: linear-gradient(120deg,#f1faff,#f5fbf4);
+      box-shadow: 0 10px 28px #073b780d;
+    }
+
+    .aq-refill-intro h3 {
+      margin: 0 0 8px;
+      color: #073b78;
+      font-size: clamp(23px, 3vw, 31px);
+    }
+
+    .aq-refill-intro > p {
+      margin: 0;
+      max-width: 760px;
+      color: #5e716b;
+    }
+
+    .aq-refill-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .aq-refill-step {
+      padding: 18px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid #e0ece8;
+    }
+
+    .aq-refill-step b {
+      display: block;
+      color: #087ac0;
+      margin-bottom: 6px;
+    }
+
+    .aq-refill-step span {
+      display: block;
+      color: #586c65;
+      font-size: 14px;
+    }
+
+    .aq-refill-note {
+      margin-top: 16px !important;
+      font-size: 12px;
+      color: #7a8983 !important;
+    }
+
+    .aq-category-description {
+      max-width: 740px;
+      margin: 0 0 18px;
+      color: #687a74;
+      line-height: 1.65;
     }
 
     .aq-navigation {
@@ -447,6 +530,14 @@
         font-size: 14px;
       }
 
+      .aq-refill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .aq-refill-intro {
+        margin-top: 24px;
+      }
+
       .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -584,7 +675,15 @@
       card.hidden = true;
     });
 
-    // Homepage category cards
+    // Homepage category discovery and refill-first introduction
+
+    const categoryTitle = document.createElement("h3");
+    categoryTitle.className = "aq-home-category-title";
+    categoryTitle.textContent = "Shop by Category";
+
+    const categoryLead = document.createElement("p");
+    categoryLead.className = "aq-home-category-lead";
+    categoryLead.textContent = "Explore cleaning and home-care concepts by the spaces and routines they are designed for.";
 
     const categoryGrid = document.createElement("div");
     categoryGrid.className = "aq-categories";
@@ -604,7 +703,10 @@
       const note = document.createElement("small");
       note.textContent = item.note;
 
-      button.append(image, title, note);
+      const description = document.createElement("em");
+      description.textContent = item.description;
+
+      button.append(image, title, note, description);
 
       if (item.active) {
         button.addEventListener("click", () => {
@@ -616,6 +718,44 @@
     });
 
     section.insertBefore(categoryGrid, oldNav);
+    section.insertBefore(categoryLead, categoryGrid);
+    section.insertBefore(categoryTitle, categoryLead);
+
+    const refillIntro = document.createElement("section");
+    refillIntro.className = "aq-refill-intro";
+    refillIntro.setAttribute("aria-labelledby", "aq-refill-heading");
+
+    const refillHeading = document.createElement("h3");
+    refillHeading.id = "aq-refill-heading";
+    refillHeading.textContent = "A simpler way to refill";
+
+    const refillLead = document.createElement("p");
+    refillLead.textContent = "AQUENIX is developing a refill-first cleaning concept built around a reusable bottle and a matching concentrated refill. The final product instructions will be shared after validation.";
+
+    const refillGrid = document.createElement("div");
+    refillGrid.className = "aq-refill-grid";
+
+    [
+      ["01 · Choose your starter kit", "Begin with a planned reusable bottle and its matching product refill."],
+      ["02 · Prepare when validated", "Follow the final product-specific instructions supplied with the approved refill."],
+      ["03 · Refill again", "Keep and reuse your bottle, then choose the matching refill when it becomes available."]
+    ].forEach(([heading, body]) => {
+      const step = document.createElement("div");
+      step.className = "aq-refill-step";
+      const title = document.createElement("b");
+      title.textContent = heading;
+      const text = document.createElement("span");
+      text.textContent = body;
+      step.append(title, text);
+      refillGrid.appendChild(step);
+    });
+
+    const refillNote = document.createElement("p");
+    refillNote.className = "aq-refill-note";
+    refillNote.textContent = "Starter-kit and refill packaging are development concepts only. Product availability, final contents, formulations and instructions are not yet confirmed.";
+
+    refillIntro.append(refillHeading, refillLead, refillGrid, refillNote);
+    section.insertBefore(refillIntro, oldNav);
 
     // Category page
 
@@ -704,6 +844,10 @@
       list.hidden = false;
 
       categoryHeading.textContent = name;
+      const selectedCategory = categories.find(item => item.name === name);
+      categorySubtitle.textContent = selectedCategory
+        ? selectedCategory.description + " Choose a product to explore its development concept."
+        : "Choose a product to explore its details.";
       search.value = "";
 
       let visibleCount = 0;
