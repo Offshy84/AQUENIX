@@ -820,7 +820,10 @@
       document.body.classList.add("aq-shopping-mode", "aq-home-view");
 
       sectionHeading.hidden = false;
+      categoryTitle.hidden = false;
+      categoryLead.hidden = false;
       categoryGrid.hidden = false;
+      refillIntro.hidden = false;
       listingView.hidden = true;
       detailView.hidden = true;
       list.hidden = true;
@@ -838,7 +841,10 @@
       document.body.classList.remove("aq-home-view");
 
       sectionHeading.hidden = true;
+      categoryTitle.hidden = true;
+      categoryLead.hidden = true;
       categoryGrid.hidden = true;
+      refillIntro.hidden = true;
       listingView.hidden = false;
       detailView.hidden = true;
       list.hidden = false;
@@ -873,7 +879,10 @@
       document.body.classList.remove("aq-home-view");
 
       sectionHeading.hidden = true;
+      categoryTitle.hidden = true;
+      categoryLead.hidden = true;
       categoryGrid.hidden = true;
+      refillIntro.hidden = true;
       listingView.hidden = true;
       list.hidden = true;
       detailView.hidden = false;
