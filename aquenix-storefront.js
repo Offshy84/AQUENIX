@@ -77,6 +77,60 @@
       background: #f5f8f7;
     }
 
+    /* Category-specific environment backgrounds */
+    body.aq-shopping-mode.aq-bg-personal-care #products,
+    body.aq-shopping-mode.aq-bg-home-care #products,
+    body.aq-shopping-mode.aq-bg-kitchen-care #products,
+    body.aq-shopping-mode.aq-bg-laundry-care #products,
+    body.aq-shopping-mode.aq-bg-air-care #products,
+    body.aq-shopping-mode.aq-bg-vehicle-care #products {
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      transition: background-image .25s ease;
+    }
+
+    body.aq-shopping-mode.aq-bg-personal-care #products {
+      background-image: linear-gradient(90deg,rgba(248,252,253,.90),rgba(248,252,253,.74)),url("assets/category-bg-personal-care.svg");
+    }
+    body.aq-shopping-mode.aq-bg-home-care #products {
+      background-image: linear-gradient(90deg,rgba(248,250,247,.90),rgba(248,250,247,.72)),url("assets/category-bg-home-care.svg");
+    }
+    body.aq-shopping-mode.aq-bg-kitchen-care #products {
+      background-image: linear-gradient(90deg,rgba(248,252,250,.91),rgba(248,252,250,.76)),url("assets/category-bg-kitchen-care.svg");
+    }
+    body.aq-shopping-mode.aq-bg-laundry-care #products {
+      background-image: linear-gradient(90deg,rgba(247,251,252,.91),rgba(247,251,252,.75)),url("assets/category-bg-laundry-care.svg");
+    }
+    body.aq-shopping-mode.aq-bg-air-care #products {
+      background-image: linear-gradient(90deg,rgba(248,252,249,.90),rgba(248,252,249,.72)),url("assets/category-bg-air-care.svg");
+    }
+    body.aq-shopping-mode.aq-bg-vehicle-care #products {
+      background-image: linear-gradient(90deg,rgba(247,251,253,.91),rgba(247,251,253,.75)),url("assets/category-bg-vehicle-care.svg");
+    }
+
+    body.aq-shopping-mode .aq-detail {
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(5px);
+    }
+
+    body.aq-shopping-mode .products li,
+    body.aq-shopping-mode .aq-category-card {
+      background: rgba(255,255,255,.96);
+    }
+
+    @media (max-width: 760px) {
+      body.aq-shopping-mode.aq-bg-personal-care #products,
+      body.aq-shopping-mode.aq-bg-home-care #products,
+      body.aq-shopping-mode.aq-bg-kitchen-care #products,
+      body.aq-shopping-mode.aq-bg-laundry-care #products,
+      body.aq-shopping-mode.aq-bg-air-care #products,
+      body.aq-shopping-mode.aq-bg-vehicle-care #products {
+        background-position: center top;
+      }
+    }
+
     body.aq-shopping-mode #products > .wrap {
       width: min(1160px, calc(100% - 36px));
       margin: auto;
@@ -456,6 +510,25 @@
 
   document.head.appendChild(style);
 
+  function setCategoryBackground(category) {
+    const classes = [
+      "aq-bg-personal-care",
+      "aq-bg-home-care",
+      "aq-bg-kitchen-care",
+      "aq-bg-laundry-care",
+      "aq-bg-air-care",
+      "aq-bg-vehicle-care"
+    ];
+    document.body.classList.remove(...classes);
+    const key = String(category || "")
+      .toLowerCase()
+      .replace(/[^a-z]+/g, "-")
+      .replace(/^-|-$/g, "");
+    if (classes.includes("aq-bg-" + key)) {
+      document.body.classList.add("aq-bg-" + key);
+    }
+  }
+
   function start() {
     const section = document.querySelector("#products .wrap");
     const list = document.querySelector(".products");
@@ -603,6 +676,7 @@
     section.insertBefore(detailView, list);
 
     function showHome() {
+      setCategoryBackground("");
       document.body.classList.add("aq-shopping-mode", "aq-home-view");
 
       sectionHeading.hidden = false;
@@ -619,6 +693,7 @@
     }
 
     function showCategory(name) {
+      setCategoryBackground(name);
       document.body.classList.add("aq-shopping-mode");
       document.body.classList.remove("aq-home-view");
 
@@ -649,6 +724,7 @@
       const item = products[id];
       if (!item) return;
 
+      setCategoryBackground(item.category);
       document.body.classList.add("aq-shopping-mode");
       document.body.classList.remove("aq-home-view");
 
