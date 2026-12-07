@@ -840,18 +840,18 @@
 
     const refillHeading = document.createElement("h3");
     refillHeading.id = "aq-refill-heading";
-    refillHeading.textContent = "A simpler way to refill";
+    refillHeading.textContent = "How the AQUENIX refill concept works";
 
     const refillLead = document.createElement("p");
-    refillLead.textContent = "AQUENIX is developing a refill-first cleaning concept built around a reusable bottle and a matching concentrated refill. The final product instructions will be shared after validation.";
+    refillLead.textContent = "AQUENIX is developing a refill-first cleaning range. Choose a product, keep its reusable bottle, and use the matching concentrated refill when the product is ready.";
 
     const refillGrid = document.createElement("div");
     refillGrid.className = "aq-refill-grid";
 
     [
-      ["01 · Choose your starter kit", "Begin with a planned reusable bottle and its matching product refill."],
-      ["02 · Prepare when validated", "Follow the final product-specific instructions supplied with the approved refill."],
-      ["03 · Refill again", "Keep and reuse your bottle, then choose the matching refill when it becomes available."]
+      ["01 · Choose your product", "Explore the category and select the cleaning product that fits your routine."],
+      ["02 · Start with its bottle", "Use the product-specific reusable bottle designed for that cleaning task."],
+      ["03 · Refill again", "Keep the bottle and choose its matching concentrated refill when available."]
     ].forEach(([heading, body]) => {
       const step = document.createElement("div");
       step.className = "aq-refill-step";
@@ -865,77 +865,10 @@
 
     const refillNote = document.createElement("p");
     refillNote.className = "aq-refill-note";
-    refillNote.textContent = "Starter-kit and refill packaging are development concepts only. Product availability, final contents, formulations and instructions are not yet confirmed.";
+    refillNote.textContent = "Development-stage concept only. Final bottle designs, formulations, preparation instructions, kit contents and availability will be confirmed after product validation.";
 
     refillIntro.append(refillHeading, refillLead, refillGrid, refillNote);
     section.insertBefore(refillIntro, oldNav);
-
-    // Starter Kit concept showcase (development-stage, not a live offer)
-    const starterShowcase = document.createElement("section");
-    starterShowcase.className = "aq-starter-showcase";
-    starterShowcase.setAttribute("aria-labelledby", "aq-starter-heading");
-
-    const starterVisual = document.createElement("div");
-    starterVisual.className = "aq-starter-visual";
-    const starterImage = document.createElement("img");
-    setImageWithFallback(
-      starterImage,
-      products["02"].image,
-      PRODUCT_FALLBACK,
-      "AQUENIX Floor Cleaner bottle concept"
-    );
-    starterVisual.appendChild(starterImage);
-
-    const starterCopy = document.createElement("div");
-    starterCopy.className = "aq-starter-copy";
-
-    const starterTag = document.createElement("span");
-    starterTag.className = "aq-starter-tag";
-    starterTag.textContent = "STARTER KIT · DEVELOPMENT CONCEPT";
-
-    const starterHeading = document.createElement("h3");
-    starterHeading.id = "aq-starter-heading";
-    starterHeading.textContent = "Start with a bottle. Build a refill habit.";
-
-    const starterDescription = document.createElement("p");
-    starterDescription.textContent =
-      "The AQUENIX Starter Kit is being developed around a reusable bottle and matching concentrated refills, designed to make a refill-first cleaning routine easier to adopt.";
-
-    const starterPoints = document.createElement("ul");
-    starterPoints.className = "aq-starter-points";
-    [
-      "Reusable bottle concept with product-specific design.",
-      "Matching compact refill-pack concept.",
-      "Clear preparation guidance after formulation and testing are complete."
-    ].forEach(label => {
-      const point = document.createElement("li");
-      point.textContent = label;
-      starterPoints.appendChild(point);
-    });
-
-    const starterButton = document.createElement("button");
-    starterButton.type = "button";
-    starterButton.className = "aq-starter-cta";
-    starterButton.textContent = "Explore Floor Cleaner";
-    starterButton.addEventListener("click", () => {
-      navigate({ view: "product", id: "02", category: "Home Care" });
-    });
-
-    const starterDisclaimer = document.createElement("p");
-    starterDisclaimer.className = "aq-starter-disclaimer";
-    starterDisclaimer.textContent =
-      "Concept preview only. Final kit contents, refill quantity, formulation, instructions, price and availability are not confirmed. This is not an order or purchase offer.";
-
-    starterCopy.append(
-      starterTag,
-      starterHeading,
-      starterDescription,
-      starterPoints,
-      starterButton,
-      starterDisclaimer
-    );
-    starterShowcase.append(starterVisual, starterCopy);
-    section.insertBefore(starterShowcase, oldNav);
 
     // Category page
 
@@ -1004,7 +937,6 @@
       categoryLead.hidden = false;
       categoryGrid.hidden = false;
       refillIntro.hidden = false;
-      starterShowcase.hidden = false;
       listingView.hidden = true;
       detailView.hidden = true;
       list.hidden = true;
@@ -1026,7 +958,6 @@
       categoryLead.hidden = true;
       categoryGrid.hidden = true;
       refillIntro.hidden = true;
-      starterShowcase.hidden = true;
       listingView.hidden = false;
       detailView.hidden = true;
       list.hidden = false;
