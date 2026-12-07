@@ -888,7 +888,6 @@
       categoryLead.hidden = true;
       categoryGrid.hidden = true;
       refillIntro.hidden = true;
-      starterShowcase.hidden = true;
       listingView.hidden = true;
       list.hidden = true;
       detailView.hidden = false;
