@@ -126,6 +126,23 @@
     }
 
     @media (max-width: 760px) {
+      .aq-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .aq-category-card img {
+        height: 170px;
+      }
+
+      .aq-category-card strong {
+        font-size: 15px;
+      }
+
+      .aq-refill-grid {
+        grid-template-columns: 1fr;
+      }
+
       body.aq-shopping-mode.aq-bg-personal-care #products,
       body.aq-shopping-mode.aq-bg-home-care #products,
       body.aq-shopping-mode.aq-bg-kitchen-care #products,
@@ -133,6 +150,16 @@
       body.aq-shopping-mode.aq-bg-air-care #products,
       body.aq-shopping-mode.aq-bg-vehicle-care #products {
         background-position: center top;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .aq-categories {
+        grid-template-columns: 1fr;
+      }
+
+      .aq-category-card img {
+        height: 190px;
       }
     }
 
