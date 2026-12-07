@@ -298,100 +298,6 @@
       line-height: 1.65;
     }
 
-    .aq-starter-showcase {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
-      gap: clamp(20px,4vw,42px);
-      align-items: center;
-      margin: 26px 0 12px;
-      padding: clamp(20px,4vw,36px);
-      border: 1px solid #d9e9e5;
-      border-radius: 22px;
-      background: linear-gradient(115deg,#f0f8ff,#f7fbf5);
-      box-shadow: 0 10px 28px #073b780d;
-    }
-
-    .aq-starter-visual {
-      min-height: 290px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      border-radius: 17px;
-      background: rgba(255,255,255,.8);
-    }
-
-    .aq-starter-visual img {
-      display: block;
-      width: 100%;
-      height: 300px;
-      object-fit: contain;
-    }
-
-    .aq-starter-copy h3 {
-      margin: 10px 0;
-      color: #073b78;
-      font-size: clamp(25px,3vw,34px);
-    }
-
-    .aq-starter-copy p {
-      color: #5e716b;
-      line-height: 1.7;
-    }
-
-    .aq-starter-tag {
-      display: inline-block;
-      padding: 7px 12px;
-      border-radius: 20px;
-      background: #fff4d9;
-      border: 1px solid #ead9ad;
-      color: #775d20;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .aq-starter-points {
-      display: grid;
-      gap: 9px;
-      margin: 16px 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .aq-starter-points li {
-      color: #34574e;
-      line-height: 1.5;
-    }
-
-    .aq-starter-points li::before {
-      content: "✓";
-      color: #398d25;
-      font-weight: 800;
-      margin-right: 9px;
-    }
-
-    .aq-starter-cta {
-      display: inline-block;
-      padding: 13px 20px;
-      border: 0;
-      border-radius: 25px;
-      background: #073b78;
-      color: #fff;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .aq-starter-cta:hover {
-      background: #087ac0;
-    }
-
-    .aq-starter-disclaimer {
-      margin-top: 13px !important;
-      font-size: 12px;
-      color: #7a8983 !important;
-    }
-
     .aq-navigation {
       display: flex;
       flex-wrap: wrap;
@@ -635,20 +541,6 @@
 
       .aq-refill-intro {
         margin-top: 24px;
-      }
-
-      .aq-starter-showcase {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        margin-top: 22px;
-      }
-
-      .aq-starter-visual {
-        min-height: 220px;
-      }
-
-      .aq-starter-visual img {
-        height: 230px;
       }
 
       .products {
